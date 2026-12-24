@@ -40,6 +40,7 @@ docs/04-ui-visual-spec.md            UI 与视觉效果文档
 docs/05-assets-map.md                素材位置、背景图与音频映射
 docs/06-story-ending-data-format.md  剧情与结局数据格式
 docs/07-upgrade-report.md            v0.2 升级说明与前后对比
+docs/08-script-revision.md           v0.3 剧本修订说明
 ```
 
 剧情源稿在 `story-source/`：`00`–`07` 是已确认的正式剧情源稿，`08-ending-rules.md` 是结局规则的权威来源，`09-interface-copy.md` 是日志、附录等界面文案的源稿。运行时数据由这些源稿转换而来。

@@ -32,7 +32,7 @@ export const appendixContent = {
   longest: '停得最久的一次，是 {seconds} 秒。之后你选了：',
   held: '有一项你按下过，又松开了：',
   approached: '有一项你靠近过 {times} 次，没有选：',
-  predictions: '从第三章开始，我在你每次选择以前写下一个答案。{total} 次里，对了 {hits} 次。',
+  predictions: '从 YOU_v2.0 出现以后，我在你每次选择以前写下一个答案。{total} 次里，对了 {hits} 次。',
   predictionsHigh: '这不证明我认识你。只说明你最近很一致。',
   predictionsMiddle: '没有对的那几次，我没有修改记录。',
   predictionsLow: '剩下的那些，我没有模型。',

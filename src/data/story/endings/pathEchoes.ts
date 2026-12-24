@@ -49,7 +49,7 @@ export const pathEchoes = [
     when: { op: 'hasChoice', choiceId: 'ch2_delegate_message' },
     block: {
       kind: 'narration',
-      text: '你曾把一句最难发送的话交给系统，并更快得到了一个并不温柔的答案。',
+      text: '你曾把一句最难发出去的话交给系统，然后更快地得到了一个并不温柔的答案。',
     },
   },
   {
@@ -79,7 +79,7 @@ export const pathEchoes = [
     when: { op: 'hasChoice', choiceId: 'ch2_delete_reply' },
     block: {
       kind: 'narration',
-      text: '你曾停止向另一个人的沉默索取关于自身价值的证明。',
+      text: '你曾停止向另一个人的沉默，索要关于自己价值的证明。',
     },
   },
 
@@ -106,7 +106,7 @@ export const pathEchoes = [
     },
     block: {
       kind: 'narration',
-      text: '你验证过一个更稳定的版本确实能够获得更好的外部评价。',
+      text: '你验证过：一个更稳定的版本，确实能得到更好的外部评价。',
     },
   },
   {
@@ -122,7 +122,7 @@ export const pathEchoes = [
     },
     block: {
       kind: 'narration',
-      text: '你曾偏离系统建议，并让一句非最优表达产生了真实回应。',
+      text: '你曾偏离系统的建议，让一句不是最优的话，得到了真实的回应。',
     },
   },
   {
@@ -200,7 +200,7 @@ export const pathEchoes = [
     when: { op: 'hasChoice', choiceId: 'ch4_ten_minute_delay' },
     block: {
       kind: 'narration',
-      text: '你允许系统增加时间，但没有允许它替你使用时间。',
+      text: '你只要过十分钟。它没有解决任何问题，只是让做决定的你，和那一瞬间分开了。',
     },
   },
   {

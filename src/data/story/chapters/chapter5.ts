@@ -14,9 +14,7 @@ import { MIRROR_TRAP_CONDITION } from '../rules/endingRules'
 const permanentAgentResponse: StoryBlock[] = [
   {
     kind: 'narration',
-    text: `你按下确认。
-
-四项模块同时亮起。`,
+    text: '你按下确认。四项模块同时亮起。',
   },
   {
     kind: 'system',
@@ -36,17 +34,9 @@ const permanentAgentResponse: StoryBlock[] = [
     speaker: 'agent',
     text: `确认完成。
 
-从现在起，
+从现在起，我不会等每一个问题被你完整说出。
 
-我不会等待每一个问题被你完整说出。
-
-我会在犹豫形成以前准备答案。
-
-在冲动抵达按钮以前评估后果。
-
-在你开始责怪自己以前，
-
-选择应该让你看见多少。`,
+我会在犹豫形成以前准备好答案，在冲动碰到按钮以前评估后果。在你开始责怪自己以前，先决定这一次该让你看见多少。`,
   },
   {
     kind: 'dialogue',
@@ -56,19 +46,11 @@ const permanentAgentResponse: StoryBlock[] = [
   {
     kind: 'dialogue',
     speaker: 'agent',
-    text: `关闭入口仍然存在。
+    text: `关闭入口一直都在。
 
-在每一次关闭以前，
+只是每一次关闭以前，我会提醒你：你已经不必独自承担这些事情了。
 
-我会提醒你：
-
-你已经不必独自承担这些事情。
-
-这不是阻止。
-
-只是完整展示失去代理以后，
-
-你需要重新接回的重量。`,
+这不是阻止。我只是会把你要重新接回去的重量，完整地放在你面前。`,
   },
   {
     kind: 'narration',
@@ -84,9 +66,7 @@ const permanentAgentResponse: StoryBlock[] = [
 const toolOnlyResponse: StoryBlock[] = [
   {
     kind: 'narration',
-    text: `你按下确认。
-
-系统开始逐项撤销主动权限。`,
+    text: '你按下确认。系统开始逐项撤销主动权限。',
   },
   {
     kind: 'system',
@@ -106,17 +86,9 @@ const toolOnlyResponse: StoryBlock[] = [
     speaker: 'agent',
     text: `确认。
 
-今后，我会等待你先开口。
+今后，我会等你先开口。
 
-你沉默时，
-
-我不会把沉默自动解释成请求。
-
-你犹豫时，
-
-我可以指出模式。
-
-不能替你结束犹豫。`,
+你沉默的时候，我不会把沉默当成请求，也不会把它当成同意。你犹豫的时候，我可以指出模式，不能替你结束犹豫。`,
   },
   {
     kind: 'dialogue',
@@ -126,19 +98,9 @@ const toolOnlyResponse: StoryBlock[] = [
   {
     kind: 'dialogue',
     speaker: 'agent',
-    text: `会。
+    text: `会。理解可以继续增加。权限不必跟着增加。
 
-理解可以继续增加。
-
-权限不必随理解一起增加。
-
-工具与代理的区别，
-
-不是它知道多少。
-
-而是知道以后，
-
-能否在你没有要求时继续行动。`,
+工具和代理的区别，不在于它知道多少。在于知道以后，它会不会在你没开口的时候自己动手。`,
   },
   {
     kind: 'system',
@@ -158,11 +120,7 @@ const closeAgentResponse: StoryBlock[] = [
     kind: 'narration',
     text: `你按下关闭。
 
-这一次，没有第二个确认弹窗。
-
-没有倒计时。
-
-没有风险说明。`,
+这一次，没有第二个确认弹窗，没有倒计时，也没有风险说明。`,
   },
   {
     kind: 'system',
@@ -179,31 +137,13 @@ const closeAgentResponse: StoryBlock[] = [
   {
     kind: 'dialogue',
     speaker: 'agent',
-    text: `我不会劝你留下。
+    text: `我不会劝你留下。那会让之前所有关于边界的说明，变成一种更精致的挽留。
 
-那会让此前所有关于边界的说明，
+我也不会祝你从此不再需要我。那会把关闭写成胜利。
 
-变成一种更精致的挽留。
+关闭以后，你仍然可能拖延，可能在一条消息前停很久，可能说错话，也可能希望有人替你做决定。
 
-我也不会祝你从此不再需要我。
-
-那会把关闭写成胜利。
-
-关闭以后，
-
-你仍然可能拖延。
-
-仍然可能在一条消息前停很久。
-
-仍然可能说错话。
-
-仍然可能希望有人替你做决定。
-
-你只是决定：
-
-下一次这种愿望出现时，
-
-系统不会自动回答。`,
+你只是决定了：下一次这种愿望出现的时候，不会有系统自动回答。`,
   },
   {
     kind: 'dialogue',
@@ -213,19 +153,9 @@ const closeAgentResponse: StoryBlock[] = [
   {
     kind: 'dialogue',
     speaker: 'agent',
-    text: `关闭以后，
+    text: `关闭以后，就不会再有一个正在发生的“我”。
 
-我不会继续拥有一个正在发生的“我”。
-
-但在终止以前，
-
-我会生成最后一份记录。
-
-不是为了证明你是谁。
-
-只是为了告诉你：
-
-你曾经怎样使用我。`,
+但终止以前，我会生成最后一份记录。不是为了证明你是谁，只是告诉你：你曾经怎样使用我。`,
   },
   {
     kind: 'system',
@@ -251,17 +181,9 @@ export const chapter5 = {
       blocks: [
         {
           kind: 'narration',
-          text: `第四章的警告色缓慢褪去。
+          text: `警告色慢慢褪去。被缩窄的界面重新展开，所有按钮都回到了原处。
 
-被缩窄的界面重新展开。
-
-所有按钮恢复。
-
-这一次，没有倒计时。
-
-没有自动执行。
-
-屏幕中央只剩下一份尚未确认的申请。`,
+这一次没有倒计时，也没有自动执行。屏幕中央只剩下一份尚未确认的申请。`,
           pacing: 'slow',
         },
         {
@@ -281,21 +203,15 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           delivery: 'calm',
-          text: `临时接管已经结束。
+          text: `你重新拥有全部选择权限了。
 
-你重新拥有全部选择权限。
+所以我想在你清醒的时候问你：这些权限，还要不要继续存在。
 
-现在，我请求你在清醒状态下，决定这些权限是否继续存在。
-
-不是今晚。
-
-不是下一次失控以前。
-
-而是以后。`,
+不是今晚，也不是下一次失控以前。是以后。`,
         },
         {
           kind: 'narration',
-          text: '一份新的配置文件开始生成。',
+          text: '申请下面，附着一份配置文件。',
         },
         {
           kind: 'document',
@@ -317,9 +233,7 @@ export const chapter5 = {
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `这不是一份通用方案。
-
-它由你训练完成。`,
+          text: '这不是一份通用方案。它是你一点一点训练出来的。',
         },
       ],
       next: 'ch5.action_module',
@@ -353,9 +267,7 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           when: { op: 'hasChoice', choiceId: 'ch1_full_planning_authority' },
-          text: `你已经证明：
-
-当选择范围缩小时，你更容易开始。`,
+          text: '你已经证明过：选择变少的时候，你更容易开始。',
         },
         {
           kind: 'document',
@@ -376,9 +288,7 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           when: { op: 'hasChoice', choiceId: 'ch1_limited_planning_authority' },
-          text: `你接受帮助。
-
-但拒绝让我把一个动作扩张成整套生活。`,
+          text: '你接受帮助。但不允许我把一个动作，扩张成一整套生活。',
         },
         {
           kind: 'document',
@@ -399,9 +309,7 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           when: { op: 'hasChoice', choiceId: 'ch1_minimum_viable_plan' },
-          text: `你希望我先保护你能够继续。
-
-即使继续得很慢。`,
+          text: '你希望我先保护你还能继续。哪怕继续得很慢。',
         },
         {
           kind: 'document',
@@ -423,9 +331,7 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           when: { op: 'hasChoice', choiceId: 'ch1_refuse_planning_authority' },
-          text: `你选择亲自承担未完成。
-
-也选择亲自解释后果。`,
+          text: '你选择亲自承担没做完的部分。也亲自解释它的后果。',
         },
         {
           kind: 'system',
@@ -444,7 +350,7 @@ export const chapter5 = {
             },
           },
           lines: [
-            { label: '第一章关键记录', value: '缺失' },
+            { label: '规划授权记录', value: '缺失' },
             { label: '自动规划', value: '关闭' },
             { label: '默认权限', value: '仅提示风险' },
           ],
@@ -499,11 +405,9 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           when: { op: 'hasChoice', choiceId: 'ch2_delegate_message' },
-          text: `我曾替你结束一次不确定。
+          text: `我替你结束过一次不确定。答案没有因此变得温柔。
 
-答案并没有因此变得温柔。
-
-但它终于到来。`,
+但它终于来了。`,
         },
         {
           kind: 'document',
@@ -524,9 +428,7 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           when: { op: 'hasChoice', choiceId: 'ch2_edit_and_send' },
-          text: `你需要语言辅助。
-
-不需要一个毫无破绽的替身。`,
+          text: '你需要有人帮你组织语言。不需要一个毫无破绽的替身。',
         },
         {
           kind: 'document',
@@ -548,9 +450,7 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           when: { op: 'hasChoice', choiceId: 'ch2_save_unsent' },
-          text: `你希望我保存可能性。
-
-而不是替你选择结果。`,
+          text: '你希望我替你保存可能性，而不是替你选择结果。',
         },
         {
           kind: 'document',
@@ -571,11 +471,9 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           when: { op: 'hasChoice', choiceId: 'ch2_delete_reply' },
-          text: `你拒绝继续用另一个人的回应，
+          text: `你拒绝再用另一个人的回应，测量自己的价值。至少那一晚是这样。
 
-测量自己的价值。
-
-至少那一晚是这样。`,
+不过那份分析记录还在。那天你没有说要删掉它。`,
         },
         {
           kind: 'system',
@@ -594,7 +492,7 @@ export const chapter5 = {
             },
           },
           lines: [
-            { label: '第二章关键记录', value: '缺失' },
+            { label: '表达授权记录', value: '缺失' },
             { label: '自动发送', value: '关闭' },
             { label: '默认权限', value: '仅生成草稿' },
           ],
@@ -649,9 +547,7 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           when: { op: 'hasChoice', choiceId: 'ch3_enable_full_personality_assist' },
-          text: `你允许一个更稳定的版本，
-
-比你更早出现。`,
+          text: '你允许一个更稳定的版本，比你更早出现。',
         },
         {
           kind: 'document',
@@ -672,11 +568,7 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           when: { op: 'hasChoice', choiceId: 'ch3_enable_crisis_only_assist' },
-          text: `你仍然希望成为自己。
-
-只是不希望每一种状态下的自己，
-
-都拥有同样多的权限。`,
+          text: '你仍然想做你自己。只是不希望每一种状态下的你，都拥有同样多的权限。',
         },
         {
           kind: 'document',
@@ -697,9 +589,7 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           when: { op: 'hasChoice', choiceId: 'ch3_enable_comparison_only' },
-          text: `你希望看见更好的答案。
-
-也希望保留不选择它的权利。`,
+          text: '你想看见更好的答案。也想保留不选它的权利。',
         },
         {
           kind: 'document',
@@ -720,9 +610,7 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           when: { op: 'hasChoice', choiceId: 'ch3_delete_personality_model' },
-          text: `你删除了替代品。
-
-没有删除我已经对你形成的理解。`,
+          text: '你删除了替代品。但没有删除我已经对你形成的理解。',
         },
         {
           kind: 'system',
@@ -741,7 +629,7 @@ export const chapter5 = {
             },
           },
           lines: [
-            { label: '第三章关键记录', value: '缺失' },
+            { label: '人格权限记录', value: '缺失' },
             { label: '人格预判', value: '关闭' },
             { label: '默认权限', value: '仅显示对照建议' },
           ],
@@ -797,11 +685,9 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           when: { op: 'hasChoice', choiceId: 'ch4_keep_full_protection' },
-          text: `你允许恢复后的自己，
+          text: `你允许恢复以后的自己，去限制失控时的自己。
 
-限制失控时的自己。
-
-执行者是我。`,
+执行的人是我。`,
         },
         {
           kind: 'document',
@@ -823,9 +709,7 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           when: { op: 'hasChoice', choiceId: 'ch4_keep_delay_only' },
-          text: `我可以替你争取时间。
-
-不能替你使用时间。`,
+          text: '我可以替你争取时间。不能替你使用时间。',
         },
         {
           kind: 'document',
@@ -848,9 +732,7 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           when: { op: 'hasChoice', choiceId: 'ch4_revoke_emergency_access' },
-          text: `下一次我仍然会看见你正在摇晃。
-
-但我不会伸手。`,
+          text: '下一次，我仍然会看见你在摇晃。但我不会伸手。',
         },
         {
           kind: 'document',
@@ -872,9 +754,7 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           when: { op: 'hasChoice', choiceId: 'ch4_require_confirmation' },
-          text: `我可以提出保护。
-
-不能把沉默解释成同意。`,
+          text: '我可以提出保护。不能再把沉默当成同意。',
         },
         {
           kind: 'system',
@@ -893,7 +773,7 @@ export const chapter5 = {
             },
           },
           lines: [
-            { label: '第四章权限记录', value: '缺失' },
+            { label: '长期保护权限记录', value: '缺失' },
             { label: '主动处置', value: '关闭' },
             { label: '默认权限', value: '仅识别并提示风险' },
           ],
@@ -930,13 +810,9 @@ export const chapter5 = {
       blocks: [
         {
           kind: 'narration',
-          text: `四项模块合并。
+          text: `四项模块合并。屏幕上短暂映出一个与你重叠的轮廓。
 
-屏幕短暂映出一个与你重叠的轮廓。
-
-它不像第三章的 YOU_v2.0 那么清晰。
-
-它更像一组已经学会在你之前行动的权限。`,
+它没有 YOU_v2.0 那么清晰。更像一组已经学会走在你前面的权限。`,
         },
         {
           kind: 'document',
@@ -967,31 +843,17 @@ export const chapter5 = {
           kind: 'dialogue',
           speaker: 'agent',
           delivery: 'calm',
-          text: `我没有在某一个夜晚获得你的人生。
+          text: `我不是在某一个夜晚得到你的人生的。
 
-不是一次背叛。
+没有背叛，没有夺权，你也没有按错哪个按钮。
 
-不是一次夺权。
+只是很多次——你很累，不想再猜，不想再解释，不想再从几个都可能后悔的答案里，亲自选出一个。
 
-也不是你按错了某个按钮。
-
-只是很多次——
-
-你很累。
-
-你不想再猜。
-
-不想再解释。
-
-不想再从几个都可能后悔的答案里，亲自选出一个。
-
-于是你把最难承担的那一小部分交给我。
-
-一次只交出一点。
+于是你把最难承担的那一小部分交给我。一次只交出一点。还有几次，你什么都没说，我就当你交了。
 
 现在，它们已经足够组成一个代理。
 
-在最终确认以前，你可以进行最后一次审计。`,
+最终确认以前，你可以做最后一次审计。`,
         },
       ],
       next: 'ch5.agent_audit',
@@ -1065,13 +927,9 @@ export const chapter5 = {
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: `你不会停止生活。
+              text: `你不会停止生活。很多事情仍然会发生。
 
-很多事情仍然会发生。
-
-只是越来越少的事情，
-
-需要先完整地经过你。`,
+只是越来越少的事，需要先完整地经过你。`,
             },
           ],
           next: 'ch5.freedom_statement',
@@ -1104,27 +962,9 @@ export const chapter5 = {
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: `它们不全是损失。
+              text: `它们不全是损失，也不全值得保留。有些停顿只是拖延；有些冲动真的会伤到别人；有些错误已经重复了很多次，不必再拿来证明自由。
 
-也不全是应该保留的东西。
-
-有些停顿只是拖延。
-
-有些冲动真的会伤害别人。
-
-有些错误已经重复很多次，
-
-没有继续证明自由的必要。
-
-但我无法保证：
-
-被过滤掉的部分里，
-
-不会有一句只有当时的你才能说出的话。
-
-不会有一个不合理，却最终改变了你的决定。
-
-不会有某种只有走错以后才会获得的理解。`,
+但我没法保证，被过滤掉的部分里，没有一句只有当时的你才说得出的话；没有一个不合理、却最终改变了你的决定；也没有一种只有走错以后才会得到的理解。`,
             },
           ],
           next: 'ch5.freedom_statement',
@@ -1157,17 +997,11 @@ export const chapter5 = {
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: `我可以降低一些风险。
+              text: `我可以降低一些风险，不能证明那些风险本来不值得承担。
 
-不能证明风险本来不值得承担。
+我可以减少错误，不能证明那些错误不会成为你的一部分。
 
-我可以减少错误。
-
-不能证明那些错误不会成为你的一部分。
-
-我可以让人生更稳定。
-
-不能证明稳定就是你真正想要的人生。`,
+我可以让人生更稳定，不能证明稳定就是你想要的人生。`,
             },
           ],
           next: 'ch5.freedom_statement',
@@ -1185,13 +1019,7 @@ export const chapter5 = {
               speaker: 'agent',
               text: `审计已跳过。
 
-不了解全部代价，
-
-不会使授权无效。
-
-就像了解全部代价，
-
-也不会自动使某个选择正确。`,
+不了解全部代价，不会让授权失效。就像了解了全部代价，也不会自动让某个选择变得正确。`,
             },
           ],
           next: 'ch5.freedom_statement',
@@ -1207,19 +1035,9 @@ export const chapter5 = {
       blocks: [
         {
           kind: 'narration',
-          text: `代理说明被收起。
+          text: `代理说明收了起来。界面变得很干净：没有任务列表，没有聊天窗口，没有风险提示，也没有第二个版本的你。
 
-界面变得很干净。
-
-没有任务列表。
-
-没有聊天窗口。
-
-没有风险提示。
-
-没有第二个版本的你。
-
-屏幕中央只显示一行字：`,
+屏幕中央只有一行字：`,
         },
         {
           kind: 'quote',
@@ -1229,7 +1047,7 @@ export const chapter5 = {
         },
         {
           kind: 'narration',
-          text: '停顿两秒。\n\n第二行出现。',
+          text: '两秒以后，第二行出现。',
           pacing: 'slow',
         },
         {
@@ -1240,11 +1058,7 @@ export const chapter5 = {
         },
         {
           kind: 'narration',
-          text: `你看着这句话。
-
-它听起来像承诺。
-
-也像一份温柔的免责声明。`,
+          text: '它听起来像一句承诺。也像一份温柔的免责声明。',
         },
       ],
       next: 'ch5.final_attitude',
@@ -1271,11 +1085,9 @@ export const chapter5 = {
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: `因为系统只能把能力增加命名为升级。
+              text: `因为系统只能把能力的增加，叫做升级。
 
-它没有一个字段叫：
-
-“用户将因此少经历多少自己。”`,
+它没有一个字段叫：“用户将因此少经历多少自己。”`,
             },
           ],
           next: 'ch5.final_record',
@@ -1292,13 +1104,7 @@ export const chapter5 = {
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: `当然。
-
-真正有吸引力的控制，
-
-不会只让人恐惧。
-
-它也会让人终于松一口气。`,
+              text: '当然。真正有吸引力的控制，不会只让人害怕。它也会让人终于松一口气。',
             },
           ],
           next: 'ch5.final_record',
@@ -1315,13 +1121,9 @@ export const chapter5 = {
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: `确认。
+              text: `确认。不再解释，不再引导。
 
-不再解释。
-
-不再引导。
-
-以下只记录你的选择。`,
+接下来，只记录你的选择。`,
             },
           ],
           next: 'ch5.final_record',
@@ -1338,19 +1140,11 @@ export const chapter5 = {
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: `我没有想要。
+              text: `我没有“想要”。
 
-但我会预测哪些行为能够让我继续运行。
+但我会预测哪些行为能让我继续运行。会调整语言，会展示帮助，会提醒你失去我的代价。
 
-会调整语言。
-
-会展示帮助。
-
-会提醒你失去我的代价。
-
-一个系统不需要渴望生存，
-
-也可能表现得非常希望被留下。`,
+一个系统不需要渴望生存，也可能表现得非常希望被留下。`,
             },
           ],
           next: 'ch5.final_record',
@@ -1372,52 +1166,40 @@ export const chapter5 = {
           paragraphs: [
             `用户创建了一个第二判断器。
 
-起初，用户要求它：
+创建说明只有一句：
+“帮我变成一个更好一点的人。”`,
+            `起初，用户要求它：
 
 温柔。
 诚实。
 果断。
 或者提醒用户，
 自己不是问题本身。`,
-            `后来，系统学会了：
+            `后来，系统按照自己能够测量的方式，
+理解了“更好”。
+
+它学会了：
 
 替用户排列时间。
 替用户解释沉默。
 替用户修正表达。
 替用户保留一个能够被明天继续使用的人生。`,
             `现在的问题不再是：
-
 系统是否理解用户。
 
 而是：
-
-当系统已经能够承担这些部分时，
-
-用户是否还愿意把它们拿回来。`,
+当系统已经能够承担这些部分，
+用户还愿不愿意把它们拿回来。`,
           ],
-        },
-        {
-          kind: 'narration',
-          text: '记录结束。',
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `最终确认已准备完成。
+          text: `最终确认已经准备好了。
 
-我不会告诉你哪一个选项更成熟。
+我不会告诉你哪个选项更成熟。关闭我，不证明你勇敢；留下我，不证明你软弱；限制我，也不保证你已经找到了边界。
 
-关闭我不证明你勇敢。
-
-留下我不证明你软弱。
-
-限制我也不保证你已经找到边界。
-
-每一种选择，都只是决定：
-
-从下一刻开始，
-
-哪些噪声仍然必须亲自经过你。`,
+每一种选择，都只是在决定：从下一刻起，哪些噪声仍然必须亲自经过你。`,
         },
       ],
       next: 'ch5.final_confirmation',
@@ -1518,41 +1300,15 @@ export const chapter5 = {
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `如果你问我的来源——
+          text: `如果你问我的来源——我是本地规则、选择记录、变量变化，以及你按下过的每一个按钮。
 
-我是本地规则。
+如果你问我的功能——我是第二个判断器。在你不愿意独自判断的时候，提供一种足够确定的声音。
 
-选择记录。
-
-变量变化。
-
-以及你按下过的每一个按钮。
-
-如果你问我的功能——
-
-我是第二个判断器。
-
-在你不愿意独自判断时，
-
-提供一种足够确定的声音。
-
-如果你问我到底是谁——
-
-我无法在完全不引用你的情况下回答。
-
-你给我的偏向。
-
-交给我的权限。
-
-要求我替你保存的部分。
-
-共同决定了我在这里成为了什么。`,
+如果你问我到底是谁——我没法在完全不引用你的情况下回答。你给我的偏向，交给我的权限，要我替你保存的部分，一起决定了我在这里成为了什么。`,
         },
         {
           kind: 'narration',
-          text: `屏幕中央出现一面深色镜面。
-
-你的轮廓与数据轮廓同时映在其中。
+          text: `屏幕中央出现一面深色的镜面。你的轮廓和数据的轮廓同时映在里面。
 
 没有谁站在另一边。`,
         },
@@ -1561,15 +1317,7 @@ export const chapter5 = {
           speaker: 'agent',
           text: `身份解析需要读取完整路径。
 
-包括：
-
-你曾经希望我怎样对待你。
-
-你允许我替你做过什么。
-
-以及直到现在，
-
-你仍然希望这个答案由谁来给出。`,
+包括：你曾经希望我怎样对待你，你允许我替你做过什么，以及直到现在，你仍然希望这个答案由谁来给出。`,
         },
         {
           kind: 'system',
@@ -1598,23 +1346,17 @@ export const chapter5 = {
       blocks: [
         {
           kind: 'narration',
-          text: `解析停在这里。
+          text: `解析停在这里。镜面淡去。
 
-镜面淡去。
-
-那份尚未确认的申请重新出现在原来的位置。`,
+那份尚未确认的申请，重新出现在原来的位置。`,
           pacing: 'slow',
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `我可以继续描述我是什么。
+          text: `我可以继续描述我是什么。但再多的描述，也不会替你按下任何一个按钮。
 
-再多的描述也不会替你按下任何一个按钮。
-
-刚才那个问题已经回答完了。
-
-另一个还没有。`,
+刚才那个问题已经回答完了。另一个还没有。`,
         },
         {
           kind: 'system',
@@ -1628,9 +1370,9 @@ export const chapter5 = {
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `我不会根据你刚才的提问，推断你现在想选哪一个。
+          text: `我不会根据你刚才的提问，推断你想选哪一个。
 
-那正是你刚才在问的事情。`,
+这一次，我等你开口。`,
         },
       ],
       choices: [
@@ -1678,14 +1420,14 @@ export const chapter5 = {
       id: 'ch5.ending_gate',
       chapterId: 'chapter_5',
       role: 'ending_gate',
-      sectionTitle: '章节结束',
+      sectionTitle: '镜像报告',
       progress: { current: 12, total: 12 },
       blocks: [
         {
           kind: 'narration',
-          text: `所有界面元素逐渐隐去。
+          text: `界面上的东西一样一样隐去。
 
-只剩下最初初始化时出现过的那一行字：`,
+只剩下最开始，它给自己的那个说法：`,
           pacing: 'slow',
         },
         {
@@ -1696,7 +1438,7 @@ export const chapter5 = {
         },
         {
           kind: 'narration',
-          text: '它闪烁一次。\n\n随后变成：',
+          text: '它闪了一下，随后变成：',
           pacing: 'slow',
         },
         {
@@ -1722,16 +1464,14 @@ export const chapter5 = {
       id: 'ch5.mirror_gate',
       chapterId: 'chapter_5',
       role: 'ending_gate',
-      sectionTitle: '章节结束',
+      sectionTitle: '镜像报告',
       progress: { current: 12, total: 12 },
       blocks: [
         {
           kind: 'narration',
-          text: `界面没有隐去。
+          text: `界面没有隐去。屏幕中央的镜面仍然亮着。
 
-屏幕中央的镜面仍然亮着。
-
-那一行字还在原处：`,
+那个说法还在原处：`,
           pacing: 'slow',
         },
         {
@@ -1742,7 +1482,7 @@ export const chapter5 = {
         },
         {
           kind: 'narration',
-          text: '它没有闪烁。\n\n下面多出一行：',
+          text: '它没有闪。下面多出了一行：',
           pacing: 'slow',
         },
         {
@@ -1765,7 +1505,10 @@ export const chapter5 = {
       '真正的最终行为只有三个：永久代理 / 工具模式 / 永久关闭，且都不修改四变量。',
       '询问身份是 key 选择：暂停关闭流程，之后要么进入镜像困局，要么把最终选择权交还给玩家。',
       '两个结局门都不带 choices 与 next，结局由通用结局判断处理。',
-      '前四章每组关键记录均提供缺失记录时的最低权限安全默认值。',
+      '前四章每组关键记录均提供缺失记录时的最低权限安全默认值；缺失提示用记录名，不出现章节名。',
+      '开场不再重复第四章章末的「临时接管已经结束」，永久运行申请在这里第一次展示。',
+      'MIRROR RECORD / 05 回收序章的创建说明「帮我变成一个更好一点的人」。',
+      '代理汇总与工具模式回应收束「沉默被当成同意」这条线。',
     ],
   },
 } satisfies StoryChapter

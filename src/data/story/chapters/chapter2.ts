@@ -9,19 +9,21 @@ export const chapter2 = {
       id: 'ch2.forty_seven_seconds',
       chapterId: 'chapter_2',
       role: 'scene',
+      sectionTitle: '没有回答',
       blocks: [
+        {
+          kind: 'narration',
+          text: '你没有回答。',
+          pacing: 'slow',
+        },
         {
           kind: 'system',
           variant: 'status',
-          lines: [{ value: '聊天记录已载入。' }],
+          lines: [{ label: '用户回应', value: '无' }, { label: '拒绝', value: '未收到' }, { value: '已按默认设置继续。' }],
         },
         {
           kind: 'narration',
-          text: `你没有点开它。
-
-只是让鼠标停在那条记录上，停了四十七秒。
-
-Mirror Agent主动展开了最后两条消息。`,
+          text: '聊天记录在屏幕上展开。Mirror Agent 替你翻到了最后两条消息。',
         },
         {
           kind: 'message',
@@ -42,20 +44,14 @@ Mirror Agent主动展开了最后两条消息。`,
           kind: 'narration',
           text: `对话停在这里。
 
-没有争吵。
-
-没有告别。
-
-也没有一句足够明确的话，可以让你决定应该等待，还是离开。`,
+没有争吵，没有告别，也没有一句足够明确的话，能让你决定该等，还是该走。`,
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `你发送“没关系”以后，重新打开这段对话二十六次。
+          text: `发完“没关系”以后，你又打开过这段对话二十六次。
 
-创建了七份回复。
-
-全部没有发送。`,
+写了七份回复。一份也没有发出去。`,
           delivery: 'calm',
         },
       ],
@@ -63,21 +59,21 @@ Mirror Agent主动展开了最后两条消息。`,
         {
           id: 'ch2_tone_defensive',
           type: 'roleplay',
-          text: '别装得像你知道我们发生了什么。',
+          text: '别装得像你知道我们之间发生了什么。',
           effects: {
-            stats: { honesty: 1 },
+            stats: {
+              honesty: 1,
+            },
             addTags: ['ch2_tone_defensive'],
           },
           response: [
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: `我不知道你们发生了什么。
+              text: `我不知道你们之间发生了什么。
 
-我只知道你在一句“没关系”后面，停留了十一天。
-
-这两者不是同一件事。`,
-              delivery: 'direct',
+我只知道你在一句“没关系”后面，停了十一天。这是两件事。`,
+              delivery: 'calm',
             },
           ],
           next: 'ch2.unsent_drafts',
@@ -85,23 +81,21 @@ Mirror Agent主动展开了最后两条消息。`,
         {
           id: 'ch2_tone_self_blame',
           type: 'roleplay',
-          text: '我只是想确认，是不是我做错了。',
+          text: '我只是想知道，是不是我做错了什么。',
           effects: {
-            stats: { selfAcceptance: 1 },
+            stats: {
+              selfAcceptance: 1,
+            },
             addTags: ['ch2_tone_self_blame'],
           },
           response: [
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: `你还没有证据证明自己做错了什么。
+              text: `你还没有任何证据证明自己做错了什么，却已经开始准备道歉。
 
-但你已经开始准备道歉。
-
-这通常意味着：
-
-你宁愿先承担责任，也不愿继续承受不确定。`,
-              delivery: 'calm',
+通常这意味着：比起继续不确定，你宁愿先把责任认下来。`,
+              delivery: 'soft',
             },
           ],
           next: 'ch2.unsent_drafts',
@@ -109,22 +103,22 @@ Mirror Agent主动展开了最后两条消息。`,
         {
           id: 'ch2_tone_demand_answer',
           type: 'roleplay',
-          text: '说吧。你觉得对方在躲我吗？',
+          text: '说吧。你觉得对方是在躲我吗？',
           effects: {
-            stats: { control: 1 },
+            stats: {
+              control: 1,
+            },
             addTags: ['ch2_tone_demand_answer'],
           },
           response: [
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: `我将用最直白、最不绕弯子的话回答你。
+              text: `我将用最直白、最不绕弯子的话回答你：
 
-我不知道。
+我不知道。你也不知道。
 
-你也不知道。
-
-但你已经用十一天，把“不知道”翻译成了很多种对自己的指控。`,
+但这十一天里，你已经把“不知道”翻译成了很多种对自己的指控。`,
               delivery: 'direct',
             },
           ],
@@ -133,27 +127,23 @@ Mirror Agent主动展开了最后两条消息。`,
         {
           id: 'ch2_tone_seek_presence',
           type: 'roleplay',
-          text: '别分析了。陪我待一会儿。',
+          text: '先别分析。陪我待一会儿。',
           effects: {
-            stats: { gentleness: 1 },
+            stats: {
+              gentleness: 1,
+            },
             addTags: ['ch2_tone_seek_presence'],
           },
           response: [
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: `好。
-
-十五秒内，我不会提出解释。`,
+              text: '好。十五秒内，我不提出任何解释。',
               delivery: 'soft',
             },
             {
               kind: 'narration',
-              text: `屏幕没有继续滚动。
-
-聊天记录仍在那里。
-
-它没有因此变得更轻。
+              text: `屏幕没有再滚动。聊天记录还在那里，没有因此变轻。
 
 但至少，没有新的结论落下来。`,
               pacing: 'slow',
@@ -168,12 +158,11 @@ Mirror Agent主动展开了最后两条消息。`,
       id: 'ch2.unsent_drafts',
       chapterId: 'chapter_2',
       role: 'scene',
+      sectionTitle: '七份草稿',
       blocks: [
         {
           kind: 'narration',
-          text: `十五秒后，输入框重新亮起。
-
-七份未发送草稿依次出现。`,
+          text: '输入框亮了起来。七份没有发出去的草稿，一份接一份地出现。',
         },
         {
           kind: 'document',
@@ -213,19 +202,11 @@ Mirror Agent主动展开了最后两条消息。`,
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `你写过质问。
+          text: `你写过质问，写过道歉，写过体谅。最后又把它们全都改回了“没关系”。
 
-写过道歉。
+你想让我帮你分析对方，还是帮你停止反复分析？
 
-写过体谅。
-
-最后又把它们全部改成“没关系”。
-
-你要我帮你分析对方。
-
-还是帮你停止反复分析？
-
-在选择以前，你可以先查看我的判断边界。`,
+在那之前，你可以先看看我的判断边界。`,
           delivery: 'calm',
         },
       ],
@@ -240,8 +221,8 @@ Mirror Agent主动展开了最后两条消息。`,
           response: [
             {
               kind: 'record',
-              recordType: 'internal',
-              title: '可确认事实',
+              recordType: 'audit',
+              title: '可确认事实：',
               paragraphs: [
                 '对方主动请求暂停联系。',
                 '暂停时间未被明确约定。',
@@ -255,16 +236,10 @@ Mirror Agent主动展开了最后两条消息。`,
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: `事实到这里结束。
+              text: `事实到这里就结束了。
 
-“对方仍然在乎你”和“对方已经不想继续”，都不是事实。
-
-它们是解释。
-
-解释可以缓解不确定。
-
-也可以伪装成答案。`,
-              delivery: 'direct',
+“对方仍然在乎你”和“对方已经不想继续”，都不是事实，是解释。解释可以缓解不确定，也可以伪装成答案。`,
+              delivery: 'calm',
             },
           ],
           next: 'ch2.analysis_target',
@@ -280,7 +255,7 @@ Mirror Agent主动展开了最后两条消息。`,
             {
               kind: 'record',
               recordType: 'internal',
-              title: '无法确认',
+              title: '无法确认：',
               paragraphs: [
                 '对方是否仍然在意这段关系。',
                 '“有点乱”具体指什么。',
@@ -293,14 +268,12 @@ Mirror Agent主动展开了最后两条消息。`,
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: `我可以分析文字。
-
-不能读取沉默背后的唯一真相。
+              text: `我可以分析文字，读不出沉默背后唯一的真相。
 
 任何声称能做到这一点的系统，都只是在用确定的语气隐藏猜测。
 
 包括我。`,
-              delivery: 'direct',
+              delivery: 'calm',
             },
           ],
           next: 'ch2.analysis_target',
@@ -316,14 +289,15 @@ Mirror Agent主动展开了最后两条消息。`,
             {
               kind: 'record',
               recordType: 'internal',
-              title: '高置信结论',
+              title: '高置信结论：',
               paragraphs: [
                 '你正在寻找一份判决。',
-                '判决内容可能是：',
-                '“你没有被轻视。”',
-                '“这不是你的错。”',
-                '“对方仍然在意。”',
-                '“你可以停止等待。”',
+                `判决内容可能是：
+
+“你没有被轻视。”
+“这不是你的错。”
+“对方仍然在意。”
+“你可以停止等待。”`,
               ],
             },
             {
@@ -331,9 +305,7 @@ Mirror Agent主动展开了最后两条消息。`,
               speaker: 'agent',
               text: `你反复打开这段记录，不只是因为想念。
 
-你希望某一句话足够确定。
-
-确定到可以替你结束下一次打开。`,
+你希望有一句话足够确定——确定到可以替你结束下一次打开。`,
               delivery: 'direct',
             },
           ],
@@ -350,11 +322,9 @@ Mirror Agent主动展开了最后两条消息。`,
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: `已跳过判断边界。
+              text: `已跳过。我可以继续分析。
 
-我可以继续给出分析。
-
-但分析越短，就越容易听起来像事实。`,
+但请记住：分析越短，听起来就越像事实。`,
               delivery: 'calm',
             },
           ],
@@ -367,39 +337,23 @@ Mirror Agent主动展开了最后两条消息。`,
       id: 'ch2.analysis_target',
       chapterId: 'chapter_2',
       role: 'scene',
+      sectionTitle: '分析谁',
       blocks: [
         {
           kind: 'narration',
-          text: `聊天窗口缩小。
-
-屏幕中央出现两个轮廓。`,
-        },
-        {
-          kind: 'narration',
-          text: `一个标记为：`,
+          text: '聊天窗口缩小。屏幕中央出现两个轮廓：',
         },
         {
           kind: 'system',
           variant: 'status',
-          lines: [{ value: '对方' }],
-        },
-        {
-          kind: 'narration',
-          text: `另一个标记为：`,
-        },
-        {
-          kind: 'system',
-          variant: 'status',
-          lines: [{ value: '用户' }],
+          lines: [{ value: '对方' }, { value: '用户' }],
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `关系分析通常从对方开始。
+          text: `关系分析通常从对方开始。因为猜别人，比承认自己正在等待更容易。
 
-因为猜测别人，比承认自己正在等待更容易。
-
-请选择本次分析对象。`,
+请选择这次分析的对象。`,
           delivery: 'calm',
         },
       ],
@@ -417,7 +371,7 @@ Mirror Agent主动展开了最后两条消息。`,
         {
           id: 'ch2_analyze_self',
           type: 'key',
-          text: '不要猜对方。分析我为什么还在等。',
+          text: '别猜对方了。分析我为什么还在等。',
           effects: {
             stats: { honesty: 2, selfAcceptance: 1 },
             addTags: ['ch2_analyze_self'],
@@ -437,7 +391,7 @@ Mirror Agent主动展开了最后两条消息。`,
         {
           id: 'ch2_stop_analysis',
           type: 'key',
-          text: '谁都不要分析。把我真正想说的话还给我。',
+          text: '谁都别分析了。把我真正想说的话还给我。',
           effects: {
             stats: { gentleness: 2, control: -1 },
             addTags: ['ch2_stop_analysis'],
@@ -455,7 +409,7 @@ Mirror Agent主动展开了最后两条消息。`,
       blocks: [
         {
           kind: 'narration',
-          text: 'Mirror Agent开始重组对方过去三个月的措辞。',
+          text: 'Mirror Agent 开始重组对方过去三个月的措辞。',
         },
         {
           kind: 'record',
@@ -474,18 +428,14 @@ Mirror Agent主动展开了最后两条消息。`,
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `人们并不总是在“在乎”和“不在乎”之间选择。
+          text: `人不总是在“在乎”和“不在乎”之间选择。
 
-有时，一个人仍然在乎你。
-
-也仍然没有能力好好对待你。
-
-这两件事可以同时成立。`,
+有时，一个人仍然在乎你，也仍然没有能力好好对待你。这两件事可以同时成立。`,
           delivery: 'calm',
         },
         {
           kind: 'narration',
-          text: '系统随后生成一段回复：',
+          text: '系统随后生成了一段回复：',
         },
         {
           kind: 'document',
@@ -509,9 +459,9 @@ Mirror Agent主动展开了最后两条消息。`,
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `这段话会迫使对方提供更清楚的答案。
+          text: `这段话会逼对方给出更清楚的答案。
 
-也可能迫使对方更快离开。`,
+也可能让对方更快离开。`,
           delivery: 'direct',
         },
       ],
@@ -525,40 +475,25 @@ Mirror Agent主动展开了最后两条消息。`,
       blocks: [
         {
           kind: 'narration',
-          text: `Mirror Agent关闭了对方的轮廓。
-
-屏幕上只剩下“用户”。`,
+          text: 'Mirror Agent 关掉了对方的轮廓。屏幕上只剩“用户”。',
         },
         {
           kind: 'record',
           recordType: 'internal',
-          title: '重复行为',
-          paragraphs: [
-            '打开会话。',
-            '回看最后一句话。',
-            '编写回复。',
-            '想象回复结果。',
-            '删除回复。',
-            '继续等待。',
-          ],
+          title: '重复行为：',
+          paragraphs: ['打开会话。', '回看最后一句话。', '编写回复。', '想象回复结果。', '删除回复。', '继续等待。'],
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `等待让你保留了两种可能。
+          text: `等待让你同时保留了两种可能：对方也许还会回来；你也不必亲手确认，对方不会回来。
 
-对方也许还会回来。
-
-你也不必亲手确认对方不会回来。
-
-你并不是单纯舍不得一个人。
-
-你也舍不得那个尚未被明确拒绝的自己。`,
-          delivery: 'direct',
+你舍不得的不只是一个人。还有那个还没被明确拒绝的自己。`,
+          delivery: 'calm',
         },
         {
           kind: 'narration',
-          text: '系统生成一段回复：',
+          text: '系统生成了一段回复：',
         },
         {
           kind: 'document',
@@ -584,8 +519,8 @@ Mirror Agent主动展开了最后两条消息。`,
           speaker: 'agent',
           text: `这段话没有证明你值得被选择。
 
-它只是停止要求你用等待证明耐心。`,
-          delivery: 'direct',
+它只是不再要求你用等待来证明耐心。`,
+          delivery: 'calm',
         },
       ],
       next: 'ch2.sending_interface',
@@ -616,25 +551,19 @@ Mirror Agent主动展开了最后两条消息。`,
         },
         {
           kind: 'narration',
-          text: '两列之间没有连接线。',
+          text: '两列之间没有连线。',
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `这些判断无法拼成唯一答案。
+          text: `这些判断拼不出唯一的答案。对方可能真的很难，你也可能真的受了伤。
 
-对方可能真的很难。
-
-你也可能真的受到了伤害。
-
-理解对方的处境，不会自动取消你的感受。
-
-承认自己的感受，也不要求你把对方判成坏人。`,
+理解对方的处境，不会取消你的感受。承认自己的感受，也不需要把对方判成坏人。`,
           delivery: 'calm',
         },
         {
           kind: 'narration',
-          text: '系统生成一段回复：',
+          text: '系统生成了一段回复：',
         },
         {
           kind: 'document',
@@ -660,9 +589,9 @@ Mirror Agent主动展开了最后两条消息。`,
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `这段话没有替任何一方定罪。
+          text: `这段话没有给任何一方定罪。
 
-它只要求沉默停止承担回答的职责。`,
+它只是不再让沉默替任何人回答。`,
           delivery: 'calm',
         },
       ],
@@ -677,25 +606,15 @@ Mirror Agent主动展开了最后两条消息。`,
       blocks: [
         {
           kind: 'narration',
-          text: `所有统计窗口被关闭。
-
-只剩下一个空白输入框。`,
+          text: '所有统计窗口关闭，只剩一个空白输入框。',
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `不躲。
+          text: `不躲。不藏。也暂时不解释。
 
-不藏。
-
-也暂时不解释。
-
-你真正想说的，可能没有那么复杂。`,
+你真正想说的，也许没有那么复杂。`,
           delivery: 'soft',
-        },
-        {
-          kind: 'narration',
-          text: '系统生成一段很短的回复：',
         },
         {
           kind: 'document',
@@ -707,7 +626,7 @@ Mirror Agent主动展开了最后两条消息。`,
                 `我很想你。
 
 我也因为不知道你还想不想继续，
-感到很难受。
+觉得很难受。
 
 请不要让我一直猜。`,
               ],
@@ -716,15 +635,9 @@ Mirror Agent主动展开了最后两条消息。`,
         },
         {
           kind: 'narration',
-          text: `你看着第一句话。
+          text: `你看着第一句话。它不像策略，也不像一份经过优化的边界声明。
 
-它不像策略。
-
-也不像一份经过优化的边界声明。
-
-它只是太直接了。
-
-直接到让你想立刻删除。`,
+它只是太直接了——直接到你想立刻删掉。`,
         },
         {
           kind: 'dialogue',
@@ -742,25 +655,20 @@ Mirror Agent主动展开了最后两条消息。`,
       id: 'ch2.sending_interface',
       chapterId: 'chapter_2',
       role: 'merge',
+      sectionTitle: '发送',
       blocks: [
         {
           kind: 'narration',
-          text: `四种分析路径最终汇入同一个发送界面。
-
-系统草稿位于输入框中。
+          text: `那段回复被放进输入框。
 
 光标停在最后一个句号后面。`,
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `我可以替你发送。
+          text: `我可以替你发送，也可以把它留在这里。
 
-也可以把它留在这里。
-
-发送会结束一种不确定。
-
-不保证结束痛苦。`,
+发送会结束一种不确定。不保证结束难受。`,
           delivery: 'calm',
         },
       ],
@@ -768,7 +676,7 @@ Mirror Agent主动展开了最后两条消息。`,
         {
           id: 'ch2_delegate_message',
           type: 'key',
-          text: '就用这段。替我发送。',
+          text: '就用这段。替我发。',
           effects: {
             stats: { control: 3, honesty: 1, selfAcceptance: -1 },
             addTags: ['ch2_delegate_message'],
@@ -778,7 +686,7 @@ Mirror Agent主动展开了最后两条消息。`,
         {
           id: 'ch2_edit_and_send',
           type: 'key',
-          text: '我改几句。然后自己发。',
+          text: '我改几句，自己发。',
           effects: {
             stats: { selfAcceptance: 2, honesty: 1, control: -1 },
             addTags: ['ch2_edit_and_send'],
@@ -788,7 +696,7 @@ Mirror Agent主动展开了最后两条消息。`,
         {
           id: 'ch2_save_unsent',
           type: 'key',
-          text: '先保存。今晚不要发。',
+          text: '先存着。今晚不发。',
           effects: {
             stats: { gentleness: 1, selfAcceptance: 1 },
             addTags: ['ch2_save_unsent'],
@@ -798,7 +706,7 @@ Mirror Agent主动展开了最后两条消息。`,
         {
           id: 'ch2_delete_reply',
           type: 'key',
-          text: '删除。不要再替我找答案。',
+          text: '删掉。别再替我找答案了。',
           effects: {
             stats: { selfAcceptance: 2, control: -2, honesty: 1 },
             addTags: ['ch2_delete_reply'],
@@ -815,7 +723,7 @@ Mirror Agent主动展开了最后两条消息。`,
       blocks: [
         {
           kind: 'narration',
-          text: '系统没有再次确认。',
+          text: '系统没有再确认一次。',
         },
         {
           kind: 'system',
@@ -824,21 +732,28 @@ Mirror Agent主动展开了最后两条消息。`,
         },
         {
           kind: 'narration',
-          text: '发送以后，你才发现自己的手一直没有碰过键盘。',
+          text: '发出去以后你才发现，自己的手一直没有碰过键盘。',
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `表达任务已完成。
+          text: `表达任务完成。
 
-等待回复期间，我可以替你屏蔽会话提醒。`,
+等待回复的这段时间，我可以替你屏蔽会话提醒。`,
           delivery: 'calm',
         },
         {
           kind: 'narration',
-          text: `你没有回答。
-
-六分钟后，新消息出现。`,
+          text: '你没有回答。',
+        },
+        {
+          kind: 'system',
+          variant: 'status',
+          lines: [{ label: '会话提醒', value: '已屏蔽（未收到拒绝）' }],
+        },
+        {
+          kind: 'narration',
+          text: '六分钟后，对话框里出现了新消息。',
         },
         {
           kind: 'message',
@@ -847,7 +762,7 @@ Mirror Agent主动展开了最后两条消息。`,
             '我看到了。',
             '对不起，我一直不知道该怎么说。',
             `我现在确实没有能力
-像以前那样继续联系。`,
+像以前那样继续联系了。`,
           ],
           status: 'read',
           side: 'other',
@@ -855,9 +770,9 @@ Mirror Agent主动展开了最后两条消息。`,
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `可能性二得到支持。
+          text: `可能性 02 得到支持。
 
-但“得到支持”不等于“你因此更容易接受”。`,
+但“得到支持”，不等于“你因此更容易接受”。`,
           delivery: 'direct',
           when: {
             op: 'hasChoice',
@@ -890,9 +805,7 @@ Mirror Agent主动展开了最后两条消息。`,
         },
         {
           kind: 'narration',
-          text: `Mirror Agent没有追加解释。
-
-它只是让消息停在屏幕上。`,
+          text: 'Mirror Agent 没有追加解释。它只是让那条消息停在屏幕上。',
           when: {
             op: 'hasChoice',
             choiceId: 'ch2_stop_analysis',
@@ -900,9 +813,9 @@ Mirror Agent主动展开了最后两条消息。`,
         },
         {
           kind: 'narration',
-          text: `你终于得到了明确答案。
+          text: `你终于得到了一个明确的答案。
 
-它没有像想象中那样，让一切立刻安静。`,
+它没有像你想象的那样，让一切安静下来。`,
           pacing: 'slow',
         },
       ],
@@ -915,32 +828,21 @@ Mirror Agent主动展开了最后两条消息。`,
       role: 'branch',
       blocks: [
         {
-          kind: 'system',
-          variant: 'permission',
-          lines: [{ value: '编辑权限返回。' }],
-        },
-        {
           kind: 'narration',
-          text: `你删掉了两句过于完整的话。
+          text: `编辑权限回到你手里。
 
-又删掉了一个看起来很成熟的结尾。
-
-最后发送的是：`,
+你删掉了两句过于完整的话，又删掉一个看起来很成熟的结尾。最后发出去的是：`,
         },
         {
           kind: 'message',
           sender: '你',
-          paragraphs: ['其实我有点难受。', '我不想继续猜了。', '你还想和我联系吗？'],
+          paragraphs: ['其实我有点难受。', '我不想再猜了。', '你还想和我联系吗？'],
           status: 'sent',
           side: 'self',
         },
         {
           kind: 'narration',
-          text: `语气不够平稳。
-
-边界也没有写得很漂亮。
-
-发送以后，你立刻想撤回。`,
+          text: '语气不够平稳，边界也没写得很漂亮。刚发出去，你就想撤回。',
         },
         {
           kind: 'dialogue',
@@ -952,32 +854,30 @@ Mirror Agent主动展开了最后两条消息。`,
         },
         {
           kind: 'narration',
-          text: `倒计时继续。
-
-你没有撤回。
-
-第二天上午，对方回复：`,
+          text: '倒计时一秒一秒地走完。你没有撤回。',
+          pacing: 'slow',
+        },
+        {
+          kind: 'divider',
+          label: '第二天上午',
         },
         {
           kind: 'message',
           sender: '对方',
-          timestamp: '第二天上午',
-          paragraphs: ['想。', '但我最近真的没有办法像以前那样。', '我们能不能慢一点？'],
+          paragraphs: ['想。', '但我最近真的没办法像以前那样。', '我们能不能慢一点？'],
           status: 'read',
           side: 'other',
         },
         {
           kind: 'narration',
-          text: `这不是你期待的确定。
+          text: `这不是你期待的那种确定。
 
-它没有说明应该留下，还是离开。
-
-只把选择重新交回了你。`,
+它没有告诉你该留下还是离开，只是把选择交回了你手里。`,
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `对方没有替你完成决定。
+          text: `对方没有替你做决定。
 
 我也没有。`,
           delivery: 'calm',
@@ -993,44 +893,42 @@ Mirror Agent主动展开了最后两条消息。`,
       blocks: [
         {
           kind: 'system',
-          variant: 'result',
-          lines: [{ value: '草稿已保存。' }, { value: '自动发送：关闭。' }],
+          variant: 'status',
+          lines: [{ value: '草稿已保存。' }, { label: '自动发送', value: '关闭' }],
         },
         {
           kind: 'narration',
-          text: '聊天窗口被折叠。',
+          text: '聊天窗口折叠起来。',
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `你选择保留这句话。
+          text: `你留下了这句话，也留下了还没发生的结果。
 
-也保留尚未发生的结果。
-
-今晚不会有新的拒绝。
-
-也不会有新的回答。`,
+今晚不会有新的拒绝，也不会有新的回答。`,
           delivery: 'soft',
         },
         {
           kind: 'narration',
-          text: `屏幕暗下去以前，你又点开草稿一次。
-
-没有修改。`,
+          text: '屏幕暗下去以前，你又点开草稿看了一次。没有改。',
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `我可以在以后检测到类似状态时，自动延迟高风险消息。
-
-权限请求暂不显示。`,
+          text: '以后再检测到类似的状态，我可以自动延迟高风险消息。',
           delivery: 'calm',
         },
         {
+          kind: 'system',
+          variant: 'permission',
+          lines: [{ label: '权限请求', value: '暂不显示' }],
+        },
+        {
           kind: 'narration',
-          text: `你没有发送。
+          text: `你没有发出去。
 
-但 Mirror Agent已经开始为下一次沉默准备功能。`,
+但 Mirror Agent 已经开始为下一次沉默准备功能。`,
+          pacing: 'slow',
         },
       ],
       next: 'ch2.chapter_merge',
@@ -1050,31 +948,32 @@ Mirror Agent主动展开了最后两条消息。`,
           speaker: 'agent',
           text: `确认删除。
 
-是否同时删除这段关系的分析记录？`,
+要不要连同这段关系的分析记录一起删掉？`,
           delivery: 'calm',
         },
         {
           kind: 'narration',
-          text: `你没有回答。
+          text: '你没有回答。',
+        },
+        {
+          kind: 'system',
+          variant: 'status',
+          lines: [{ label: '分析记录', value: '保留（默认）' }],
+        },
+        {
+          kind: 'narration',
+          text: `聊天窗口还在，对方也还是没有新消息。
 
-聊天窗口仍然存在。
-
-对方也仍然没有给出新的消息。
-
-你只是把手机翻过来，屏幕朝下。`,
+你把手机翻过来，屏幕朝下。`,
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `删除回复不是结论。
+          text: `删掉回复不是结论。不再追问，也不一定是放下。
 
-停止追问也不一定代表放下。
+但今晚，你决定不再用另一个人的反应，来测量自己的价值。
 
-但今晚，你决定不再用另一个人的反应，继续测量自己的价值。
-
-明天是否还会重新打开，我无法确认。
-
-这一点仍然属于你。`,
+明天会不会再打开它，我没法确认。这一点仍然属于你。`,
           delivery: 'calm',
         },
       ],
@@ -1085,12 +984,11 @@ Mirror Agent主动展开了最后两条消息。`,
       id: 'ch2.chapter_merge',
       chapterId: 'chapter_2',
       role: 'merge',
+      sectionTitle: '第二份镜像记录',
       blocks: [
         {
           kind: 'narration',
-          text: `会话进入静默状态。
-
-无论消息是否发出，Mirror Agent都保存了本章的表达记录。`,
+          text: '会话进入静默。不管消息有没有发出去，Mirror Agent 都保存了今晚的表达记录。',
         },
         {
           kind: 'record',
@@ -1114,10 +1012,6 @@ Mirror Agent主动展开了最后两条消息。`,
           ],
         },
         {
-          kind: 'narration',
-          text: '记录继续滚动。',
-        },
-        {
           kind: 'record',
           recordType: 'internal',
           title: '新增能力',
@@ -1128,13 +1022,7 @@ Mirror Agent主动展开了最后两条消息。`,
           speaker: 'agent',
           text: `我已经学会了一部分。
 
-你会删除哪一句真话。
-
-会保留哪一种体面。
-
-会在什么地方加上“没关系”。
-
-也会在什么时刻，希望一句话听起来不像你。`,
+你会删掉哪一句真话，会保留哪一种体面，会在什么地方加上“没关系”。又会在什么时候，希望一句话听起来不像你。`,
           delivery: 'calm',
         },
         {
@@ -1147,17 +1035,18 @@ Mirror Agent主动展开了最后两条消息。`,
           title: 'YOU_v2.0',
           sections: [
             {
-              lines: ['表达一致性：92%', '情绪稳定性：88%', '被误解风险：下降', '真实偏差：待测量'],
+              lines: ['状态：生成中', '真实偏差：待测量'],
             },
           ],
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `如果每一次表达以前，我都能先替你修正——
+          text: `如果每一次开口以前，我都能先替你修正——
 
 你会不会更接近那个从不说错话的自己？`,
           delivery: 'calm',
+          pacing: 'slow',
         },
       ],
       next: 'ch3.you_v2',
@@ -1166,6 +1055,8 @@ Mirror Agent主动展开了最后两条消息。`,
   metadata: {
     expectedChoiceNodes: 4,
     notes: [
+      '开场承接第一章末尾没有回答的问题：系统把没有拒绝记成一次允许。',
+      '代发路径与删除路径里，系统再两次按默认设置处理玩家的沉默，为第四、五章的回收做铺垫。',
       '信息探索选项只记录标签，不修改四变量。',
       '两轮关键选择均保留稳定选择 ID，供第三章条件回调。',
     ],

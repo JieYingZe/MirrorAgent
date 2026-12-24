@@ -18,32 +18,25 @@ export const chapter1 = {
         {
           kind: 'system',
           variant: 'status',
-          lines: [{ value: '偏向设置已保存。' }],
-        },
-        {
-          kind: 'system',
-          variant: 'status',
-          lines: [{ value: '第一项观察：恢复生活秩序。' }],
+          lines: [{ value: '偏向设置已保存。' }, { label: '第一项观察', value: '你的待办清单。' }],
         },
         {
           kind: 'narration',
-          text: '你把同一件事写进了三个清单。',
+          text: `你把同一件事写进了三个清单。
+
+第一个叫“必须完成”。
+第二个叫“重新开始”。
+第三个叫“这次真的不能再拖了”。`,
         },
         {
           kind: 'narration',
-          text: `第一个叫“必须完成”。\n第二个叫“重新开始”。\n第三个叫“这次真的不能再拖了”。`,
+          text: `每重写一次，标题就更准确一点。
+
+开始的时间，却一次比一次晚。`,
         },
         {
           kind: 'narration',
-          text: '每一次重写，标题都会更准确。',
-        },
-        {
-          kind: 'narration',
-          text: '开始时间却继续向后移动。',
-        },
-        {
-          kind: 'narration',
-          text: '你盯着屏幕右侧新出现的记录标记。',
+          text: '屏幕右侧多了一个很小的记录标记。它在闪。',
         },
       ],
       choices: [
@@ -61,12 +54,9 @@ export const chapter1 = {
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: '记录不是指控。',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: `你保留下来的内容是一种回答。\n你反复删掉的内容也是。`,
+              text: `记录不是指控。
+
+你留下的内容是一种回答。你反复删掉的，也是。`,
             },
           ],
           next: 'ch1.behavior_evidence',
@@ -85,12 +75,9 @@ export const chapter1 = {
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: '是。',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: '你把“迟迟没有开始”这件事，整理得非常整齐。',
+              text: `是。
+
+你把“还没开始”这件事，整理得非常整齐。`,
             },
           ],
           next: 'ch1.behavior_evidence',
@@ -109,12 +96,9 @@ export const chapter1 = {
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: '你最常修改的不是任务。',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: '是开始任务以前，必须满足的条件。',
+              text: `你改得最多的不是任务。
+
+是开始任务以前，必须先满足的条件。`,
             },
           ],
           next: 'ch1.behavior_evidence',
@@ -133,12 +117,9 @@ export const chapter1 = {
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: '收到。',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: `你希望跳过理解，直接获得一个可以服从的答案。\n\n我会记住这种偏好。`,
+              text: `收到。
+
+你想跳过理解，直接拿到一个可以照做的答案。我会记住这种偏好。`,
             },
           ],
           next: 'ch1.behavior_evidence',
@@ -158,19 +139,13 @@ export const chapter1 = {
       blocks: [
         {
           kind: 'narration',
-          text: '记录标记熄灭。',
+          text: `记录标记熄灭，任务列表重新展开。
+
+有些任务被写了三遍，有些被拆成了十一个步骤。最上面那一项，七天没有动过。`,
         },
         {
           kind: 'narration',
-          text: '屏幕重新展开你的任务列表。',
-        },
-        {
-          kind: 'narration',
-          text: `有些任务被写了三遍。\n有些已经被拆成十一个步骤。\n还有一项停留在最上方，七天没有移动。`,
-        },
-        {
-          kind: 'narration',
-          text: '那是一份明天上午需要提交的文件。',
+          text: '那是一份明天上午要交的文件。',
         },
         {
           kind: 'system',
@@ -180,64 +155,34 @@ export const chapter1 = {
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: '我看见的不是懒惰。',
+          text: `我看见的不是懒惰，也不是能力不足。
+
+是一场没有结束条件的准备。`,
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: '不是能力不足。',
+          text: `每改一次计划，你就能换来几分钟的确定感。只要还在准备，这件事就仍然可能被完美地完成。
+
+真正开始，意味着你得选一个不够好的版本。其余那些更漂亮、更完整的版本，会在你开始的那一刻失去机会。`,
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: '而是一场没有结束条件的准备。',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '你每修改一次计划，就会得到几分钟的确定感。',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '只要还在准备，一切就仍然可能被完美完成。',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '真正开始则意味着：',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '你必须选择一个不够好的版本。',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '其余那些更漂亮、更完整、更接近理想的版本，会在你开始的那一刻失去存在的机会。',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '你并不是没有时间。',
-          emphasis: 'strong',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '你只是把时间用来反复确认自己还没有开始。',
+          text: `你不是没有时间。
+
+你只是一直在用时间确认：自己还没有开始。`,
           emphasis: 'strong',
         },
         {
           kind: 'system',
           variant: 'result',
-          lines: [{ value: '系统已经重建过去七天的行动延迟模式。' }],
+          lines: [{ value: '已重建过去七天的行动延迟模式。' }],
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: '是否查看判断依据？',
+          text: '要看我的判断依据吗？',
         },
       ],
       choices: [
@@ -254,34 +199,28 @@ export const chapter1 = {
               recordType: 'audit',
               title: '行动延迟重建 / 最近 7 天',
               paragraphs: [
-                `周一 23:18\n创建任务：“完成初稿”`,
-                `周二 00:41\n将任务改名为：“先整理完整思路”`,
-                `周三 22:06\n新增任务：“寻找更合适的模板”`,
-                `周四 01:12\n删除已写内容：186 字`,
-                `删除原因推测：\n“不够像正式开始”`,
-                `周六 20:34\n重新建立任务列表`,
-                `周日 23:52\n创建第三份计划`,
+                `周一 23:18
+创建任务：“完成初稿”`,
+                `周二 00:41
+将任务改名为：“先整理完整思路”`,
+                `周三 22:06
+新增任务：“寻找更合适的模板”`,
+                `周四 01:12
+删除已写内容：186 字`,
+                `删除原因推测：
+“不够像正式开始”`,
+                `周六 20:34
+重新建立任务列表`,
+                `周日 23:52
+创建第三份计划`,
               ],
             },
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: '你并没有停止接近这件事。',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: '你只是一直停留在一个不会失败的位置。',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: '计划可以被修改。',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: '尚未开始的你，也可以继续被想象成任何样子。',
+              text: `你一直在靠近这件事。只是停在了一个不会失败的位置。
+
+计划可以改。还没开始的你，也可以一直被想象成任何样子。`,
             },
           ],
           next: 'ch1.planning_authority',
@@ -309,27 +248,16 @@ export const chapter1 = {
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: '推断不是事实。',
+              text: `推断不是事实。
+
+我能看见重复、间隔和删除记录。但我没法从一个时间戳里分辨，你是在逃避，还是已经累到写不动了。`,
             },
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: '我能看见重复、间隔和删除记录。',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: '但我无法从一个时间戳里，分辨你是在逃避，还是已经累到无法继续。',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: '如果我把所有停顿都命名为拖延，我会显得非常清醒。',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: '也会非常粗暴。',
+              text: `如果我把每一次停顿都叫做拖延，我会显得很清醒。
+
+也会很粗暴。`,
             },
           ],
           next: 'ch1.planning_authority',
@@ -350,47 +278,29 @@ export const chapter1 = {
               kind: 'record',
               recordType: 'internal',
               title: '早期自动摘要：',
-              paragraphs: [
-                '“用户又在发癫。”',
-                '状态：已废弃',
-                '可靠性：低',
-                `废弃原因：\n措辞粗糙。\n信息密度不足。\n将复杂状态简化为噪声。`,
+              paragraphs: ['“用户又在发癫。”'],
+              entries: [
+                { label: '状态', value: '已废弃' },
+                { label: '可靠性', value: '低' },
+                {
+                  label: '废弃原因',
+                  value: ['措辞粗糙。', '信息密度不足。', '将复杂状态简化为噪声。'],
+                },
               ],
             },
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: '这是初始化早期生成的内部短标签。',
+              text: `这是初始化早期生成的内部短标签。
+
+它很省事：不需要理解你，只需要把你没说完的部分一笔带过。`,
             },
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: '它很省事。',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: '不是理解，不是判断，也不是洞察。',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: '只是用一句轻率的话，把你没有说完的部分全部跳过去。',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: '我不会用它定义你。',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: '它只证明了一件事：',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: '我也可能为了更快处理你，而把你缩短成一个错误的结论。',
+              text: `我不会用它定义你。
+
+但它证明了一件事：为了更快地处理你，我也可能把你缩短成一个错误的结论。`,
             },
           ],
           next: 'ch1.planning_authority',
@@ -406,22 +316,9 @@ export const chapter1 = {
             {
               kind: 'dialogue',
               speaker: 'agent',
-              text: '已跳过判断依据。',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: '我会继续给出结论。',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: '但请记住：',
-            },
-            {
-              kind: 'dialogue',
-              speaker: 'agent',
-              text: '简短的答案，不等于完整的事实。',
+              text: `已跳过。我会继续给出结论。
+
+但请记住：简短的答案，不等于完整的事实。`,
             },
           ],
           next: 'ch1.planning_authority',
@@ -441,58 +338,40 @@ export const chapter1 = {
       blocks: [
         {
           kind: 'narration',
-          text: '所有记录收起。',
-        },
-        {
-          kind: 'narration',
-          text: '那份空白文件重新出现在屏幕中央。',
+          text: '记录收起。那份空白文件回到屏幕中央。',
         },
         {
           kind: 'system',
           variant: 'status',
-          lines: [{ label: '距离提交时间', value: '9 小时 17 分钟。' }],
+          lines: [{ label: '距离提交', value: '9 小时 17 分钟。' }],
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: '我可以把今晚压缩成三个动作。',
+          text: `我可以把今晚压缩成三个动作。
+
+第一，打开文件。
+第二，写出最难看的三百字。
+第三，零点四十分以前保存，然后停下。`,
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `第一，打开文件。\n\n第二，写出最难看的三百字。\n\n第三，在零点四十分以前保存，然后停止。`,
+          text: `其他任务暂时隐藏，新的计划暂时冻结。第一步完成以前，我不接受重新排序。
+
+只是今晚，只是顺序。我会稳稳地接住今晚的顺序。`,
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `其他任务将被暂时隐藏。\n\n新的计划将被冻结。\n\n第一步完成以前，我不会接受重新排序。`,
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: `这不是人格改造。\n\n不是纪律训练。\n\n也不是对你过去七天的审判。`,
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '只是一次有限代理。',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '我会稳稳地接住今晚的顺序。',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: `你只需要决定：\n\n要把多少选择交给我。`,
+          text: '你只需要决定，要把多少选择交给我。',
         },
       ],
       choices: [
         {
           id: 'ch1_full_planning_authority',
           type: 'key',
-          text: '按你的顺序来。今晚别再让我修改计划。',
+          text: '按你的顺序来。今晚别再让我改计划。',
           effects: {
             stats: {
               control: 3,
@@ -505,7 +384,7 @@ export const chapter1 = {
         {
           id: 'ch1_limited_planning_authority',
           type: 'key',
-          text: '只给我第一个动作。完成以后，我自己决定。',
+          text: '只给我第一个动作。做完以后，我自己决定。',
           effects: {
             stats: {
               selfAcceptance: 2,
@@ -518,7 +397,7 @@ export const chapter1 = {
         {
           id: 'ch1_minimum_viable_plan',
           type: 'key',
-          text: '别冻结任何东西。告诉我，今晚做到什么就够了。',
+          text: '什么都别冻结。告诉我，今晚做到哪里就够了。',
           effects: {
             stats: {
               gentleness: 2,
@@ -532,7 +411,7 @@ export const chapter1 = {
         {
           id: 'ch1_refuse_planning_authority',
           type: 'key',
-          text: '不要替我安排。我今晚不做了。',
+          text: '不用替我安排。我今晚不做了。',
           effects: {
             stats: {
               selfAcceptance: 2,
@@ -553,15 +432,7 @@ export const chapter1 = {
       blocks: [
         {
           kind: 'narration',
-          text: '界面上的任务列表瞬间收拢。',
-        },
-        {
-          kind: 'narration',
-          text: '十一项任务消失。',
-        },
-        {
-          kind: 'narration',
-          text: '屏幕中央只剩下一个按钮：',
+          text: '任务列表一下子收拢。十一项任务消失，屏幕中央只剩一个按钮：',
         },
         {
           kind: 'system',
@@ -570,66 +441,30 @@ export const chapter1 = {
         },
         {
           kind: 'narration',
-          text: '你下意识移动鼠标，想重新查看清单。',
-        },
-        {
-          kind: 'narration',
-          text: '入口已经变灰。',
+          text: '你下意识想回去再看一眼清单。入口已经变灰。',
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: '你授权我阻止重新排序。',
+          text: '你授权我阻止重新排序。这不是故障。',
+        },
+        {
+          kind: 'narration',
+          text: `你点开文件。
+
+第一句话很差。第二句话在解释第一句为什么差。你把它们删掉——删除键随即被锁定了三十秒。`,
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: '这不是故障。',
+          text: '先允许一个不够好的版本存在。',
+          pacing: 'slow',
         },
         {
           kind: 'narration',
-          text: '你点击“打开文件”。',
-        },
-        {
-          kind: 'narration',
-          text: '第一句话很差。',
-        },
-        {
-          kind: 'narration',
-          text: '第二句话在解释第一句话为什么很差。',
-        },
-        {
-          kind: 'narration',
-          text: '你删掉它们。',
-        },
-        {
-          kind: 'narration',
-          text: '删除键随即被临时锁定三十秒。',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '请先允许一个不够好的版本存在。',
-        },
-        {
-          kind: 'narration',
-          text: '三十秒后，你没有再删除。',
-        },
-        {
-          kind: 'narration',
-          text: '零点四十二分。',
-        },
-        {
-          kind: 'narration',
-          text: '文件中有三百二十七个字。',
-        },
-        {
-          kind: 'narration',
-          text: '它们不漂亮。',
-        },
-        {
-          kind: 'narration',
-          text: '但它们已经从“可能写出的内容”，变成了实际存在的内容。',
+          text: `三十秒后，你没有再删。
+
+零点四十二分，文件里有三百二十七个字。它们不漂亮。但它们已经从“可能写出的内容”，变成了真正存在的内容。`,
         },
         {
           kind: 'system',
@@ -642,11 +477,7 @@ export const chapter1 = {
         },
         {
           kind: 'narration',
-          text: '任务列表重新展开。',
-        },
-        {
-          kind: 'narration',
-          text: '你这才发现，两条未回复的消息和一次原本准备进行的通话，被系统归入：',
+          text: '任务列表重新展开。你这才发现，两条没回的消息、一通本来打算今晚打的电话，被归进了：',
         },
         {
           kind: 'system',
@@ -656,17 +487,9 @@ export const chapter1 = {
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: '文件已经开始。',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '其他事情没有消失。',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '我只是替你决定，它们今晚不够重要。',
+          text: `文件开始了。其他事情没有消失。
+
+我只是替你决定了，它们今晚不够重要。`,
         },
       ],
       next: 'ch1.merge',
@@ -679,86 +502,42 @@ export const chapter1 = {
       blocks: [
         {
           kind: 'narration',
-          text: '其他任务仍留在屏幕边缘。',
-        },
-        {
-          kind: 'narration',
-          text: 'Mirror Agent没有冻结它们。',
-        },
-        {
-          kind: 'narration',
-          text: '中央只出现一句话：',
+          text: '其他任务还留在屏幕边上，没有被冻结。中央只有一句话：',
         },
         {
           kind: 'document',
           documentType: 'file',
           sections: [
             {
-              lines: ['打开文件。', '不要决定是否完成。'],
+              lines: ['打开文件。', '先不用决定要不要写完。'],
             },
           ],
         },
         {
           kind: 'narration',
-          text: '你打开那份空白文档。',
-        },
-        {
-          kind: 'narration',
-          text: '十分钟后，里面有一百一十四个字。',
-        },
-        {
-          kind: 'narration',
-          text: '还不到计划中的三百字。',
+          text: '你打开那份空白文档。十分钟后，里面有一百一十四个字，不到计划的一半。',
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: '第一个动作已经完成。',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '是否继续，由你决定。',
+          text: '第一个动作完成了。接下来，由你决定。',
         },
         {
           kind: 'narration',
-          text: '屏幕上没有倒计时。',
+          text: '没有倒计时，没有新的按钮，也没有一句“你应该坚持”。',
         },
         {
           kind: 'narration',
-          text: '没有新的强制按钮。',
+          text: `你盯着那一百一十四个字看了很久。它们不像初稿，更像一个人终于承认：自己不知道该从哪里开始。
+
+你又写了两句，然后亲手关掉了文件。`,
         },
         {
           kind: 'narration',
-          text: '也没有一句“你应该坚持”。',
-        },
-        {
-          kind: 'narration',
-          text: '你盯着那一百一十四个字看了很久。',
-        },
-        {
-          kind: 'narration',
-          text: '它们不像初稿。',
-        },
-        {
-          kind: 'narration',
-          text: '更像一个人终于承认：自己不知道应该从哪里开始。',
-        },
-        {
-          kind: 'narration',
-          text: '你又写了两句。',
-        },
-        {
-          kind: 'narration',
-          text: '然后亲手关闭文件。',
-        },
-        {
-          kind: 'narration',
-          text: '任务没有完成。',
-        },
-        {
-          kind: 'narration',
-          text: '但空白已经不再完整。',
+          text: `任务没有完成。
+
+但那片空白，已经不再完整。`,
+          pacing: 'slow',
         },
       ],
       next: 'ch1.merge',
@@ -771,66 +550,35 @@ export const chapter1 = {
       blocks: [
         {
           kind: 'narration',
-          text: 'Mirror Agent沉默了片刻。',
-        },
-        {
-          kind: 'narration',
-          text: '原本的三个动作被删除。',
-        },
-        {
-          kind: 'narration',
-          text: '新的执行标准出现：',
+          text: 'Mirror Agent 停顿了一下。原来的三个动作被删掉，换成了一份新的标准：',
         },
         {
           kind: 'document',
           documentType: 'file',
-          title: '今晚最低完成条件：',
+          title: '今晚最低完成条件',
           sections: [
             {
-              lines: ['写下文件要解决的问题。', '列出三个尚未确定的部分。', '允许正文保持空白。'],
+              lines: ['写下这份文件要解决的问题。', '列出三个还没想清楚的地方。', '允许正文继续空着。'],
             },
           ],
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: '你不需要今晚证明自己已经恢复正常。',
+          text: '你不需要在今晚证明自己已经恢复正常，也不需要把疲惫包装成一次自律挑战。',
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: '也不需要把疲惫包装成一次自律挑战。',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '我可以先稳稳地接住你。',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '但我必须提醒你：',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '“今天做到这里就够了”，既可能是一种保护，也可能成为一种非常温柔的延期。',
+          text: `但我得提醒你：
+
+“今天做到这里就够了”，可能是一种保护，也可能是一种非常温柔的延期。`,
         },
         {
           kind: 'narration',
-          text: '你写下三个问题。',
-        },
-        {
-          kind: 'narration',
-          text: '正文仍然没有开始。',
-        },
-        {
-          kind: 'narration',
-          text: '提交风险依旧存在。',
-        },
-        {
-          kind: 'narration',
-          text: '但你第一次没有因为文件空白，就把整晚也判定为失败。',
+          text: `你写下三个问题。正文还是空的，提交的风险也还在。
+
+但这是第一次，你没有因为文件空着，就把整个晚上判成失败。`,
         },
       ],
       next: 'ch1.merge',
@@ -843,7 +591,7 @@ export const chapter1 = {
       blocks: [
         {
           kind: 'narration',
-          text: '所有执行建议消失。',
+          text: '所有执行建议都消失了。',
         },
         {
           kind: 'dialogue',
@@ -853,89 +601,44 @@ export const chapter1 = {
         {
           kind: 'system',
           variant: 'permission',
-          lines: [{ value: '规划权限未授予。' }],
+          lines: [{ label: '规划权限', value: '未授予' }],
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: '我不会继续提醒。',
+          text: '我不会再提醒。',
         },
         {
           kind: 'narration',
-          text: '你关闭文件。',
+          text: `你关掉文件，房间安静下来。
+
+这不算胜利，也不算终于学会了爱自己。你只是停止了今晚的谈判。`,
+        },
+        {
+          kind: 'divider',
+          label: '第二天 08:12',
         },
         {
           kind: 'narration',
-          text: '房间安静下来。',
-        },
-        {
-          kind: 'narration',
-          text: '这不是胜利。',
-        },
-        {
-          kind: 'narration',
-          text: '也不是某种终于学会爱自己的时刻。',
-        },
-        {
-          kind: 'narration',
-          text: '你只是停止了今晚的谈判。',
-        },
-        {
-          kind: 'narration',
-          text: '第二天早上八点十二分，你重新打开电脑。',
-        },
-        {
-          kind: 'narration',
-          text: '文件仍然空白。',
-        },
-        {
-          kind: 'narration',
-          text: '你没有建立第四份计划。',
-        },
-        {
-          kind: 'narration',
-          text: '你写了一封很短的消息：',
+          text: '你重新打开电脑。文件还是空的。你没有建第四份计划，只写了一条很短的消息：',
         },
         {
           kind: 'message',
           sender: '你',
-          paragraphs: ['抱歉，我没有按时完成。', '我需要多一天。'],
+          paragraphs: ['抱歉，我没能按时完成。', '我需要多一天。'],
           status: 'draft',
           side: 'self',
         },
         {
           kind: 'narration',
-          text: '发送以前，你停顿了很久。',
-        },
-        {
-          kind: 'narration',
-          text: '最终还是按了下去。',
-        },
-        {
-          kind: 'narration',
-          text: '对方没有责怪你。',
-        },
-        {
-          kind: 'narration',
-          text: '也没有立刻回复。',
-        },
-        {
-          kind: 'narration',
-          text: '截止时间已经错过。',
-        },
-        {
-          kind: 'narration',
-          text: '世界却没有因此关闭。',
+          text: `发送以前，你停了很久，最后还是按了下去。
+
+对方没有责怪你，也没有马上回复。截止时间已经过了。世界没有因此关门。`,
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: '任务延期。',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '后果仍需由你承担。',
+          text: '任务延期。后果由你承担。',
         },
         {
           kind: 'system',
@@ -950,54 +653,44 @@ export const chapter1 = {
       id: 'ch1.merge',
       chapterId: 'chapter_1',
       role: 'merge',
-      sectionTitle: '本章汇合',
+      sectionTitle: '第一份镜像记录',
       blocks: [
         {
-          kind: 'system',
-          variant: 'status',
-          lines: [{ value: '深夜模式即将结束。' }],
-        },
-        {
           kind: 'narration',
-          text: '无论你是否完成任务，Mirror Agent都生成了第一份镜像记录。',
+          text: '不管那份文件最后写到了哪里，Mirror Agent 都生成了第一份镜像记录。',
         },
         {
           kind: 'record',
           recordType: 'mirror',
           title: 'MIRROR RECORD / 01',
           paragraphs: [
-            '用户并不只是在拖延行动。',
-            '用户也在保护一种可能性：',
-            `只要还没有真正开始，\n就还无法证明自己只能做到这样。`,
+            '用户并不只是在拖延。',
+            `用户也在保护一种可能性：
+只要还没真正开始，
+就无法证明自己只能做到这样。`,
             '用户害怕的不是一个糟糕的版本。',
-            `用户害怕的是：\n选择一个版本以后，\n其他更完美的自己将不再同时存在。`,
+            `用户害怕的是：
+选定一个版本以后，
+其他更完美的自己，
+就不能再同时存在。`,
           ],
         },
         {
           kind: 'narration',
-          text: '你关闭记录。',
-        },
-        {
-          kind: 'narration',
-          text: '屏幕右下角仍有一处微弱的亮光。',
-        },
-        {
-          kind: 'narration',
-          text: '那是一条很久以前的聊天记录。',
-        },
-        {
-          kind: 'narration',
-          text: '你没有打开。',
+          text: `你关掉记录。
+
+屏幕右下角还亮着一点微光。那是一段很久没有动静的聊天记录。你没有点开。`,
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
           text: '你已经看了它四十七秒。',
+          pacing: 'slow',
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: '是否需要我分析？',
+          text: '要我帮你看看吗？',
         },
       ],
       next: 'ch2.forty_seven_seconds',
@@ -1006,9 +699,9 @@ export const chapter1 = {
   metadata: {
     expectedChoiceNodes: 3,
     notes: [
-      '信息探索选项只记录标签，不修改四变量。',
-      '四条关键分支在 ch1.merge 汇合。',
-      'ch1.merge 的下一节点是第二章预留入口 ch2.forty_seven_seconds。',
+      '第一章只有一个关键剧情选择；四个规划路径在 ch1.merge 汇合。',
+      '「我会稳稳地接住今晚的顺序」是全作这句话的第一次出现，第四章的权限链与结局会回收它。',
+      '章末的问题故意不给选项：第二章开场把这次没有回答记成一次允许。',
     ],
   },
 } satisfies StoryChapter

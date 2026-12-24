@@ -16,6 +16,7 @@
 6. `docs/05-assets-map.md`：素材位置、背景图与音频映射
 7. `docs/06-story-ending-data-format.md`：剧情与结局数据格式
 8. `docs/07-upgrade-report.md`：v0.2 升级说明与前后对比
+9. `docs/08-script-revision.md`：v0.3 剧本修订说明（只改文字，不改结构）
 
 剧情源稿：
 

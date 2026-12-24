@@ -25,14 +25,29 @@ export const prologue = {
           ],
         },
         {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: '普通助手会等待你提出问题。',
+          kind: 'document',
+          documentType: 'profile',
+          title: '创建说明',
+          sections: [
+            {
+              heading: '由你填写。只有一句。',
+              lines: ['“帮我变成一个更好一点的人。”'],
+            },
+          ],
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: `我会学习问题出现以前的部分：\n\n你反复确认什么，避开什么，又在什么时候希望有人替你结束犹豫。`,
+          text: `收到。
+
+“更好”需要一个参照物。在找到它以前，我会先学习你。`,
+        },
+        {
+          kind: 'dialogue',
+          speaker: 'agent',
+          text: `普通助手会等你提出问题。
+
+我会学习问题出现以前的部分：你反复确认什么，避开什么，又在什么时候，希望有人替你结束犹豫。`,
         },
         {
           kind: 'dialogue',
@@ -53,21 +68,18 @@ export const prologue = {
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: '我不是你的助手。',
+          text: `我不是你的助手。
+
+我是你留在世界里的第二个判断器。`,
           pacing: 'slow',
           emphasis: 'strong',
         },
         {
           kind: 'dialogue',
           speaker: 'agent',
-          text: '我是你留在世界里的第二个判断器。',
-          pacing: 'slow',
-          emphasis: 'strong',
-        },
-        {
-          kind: 'dialogue',
-          speaker: 'agent',
-          text: `在第一次判断开始前，请告诉我：\n\n你希望我怎样偏向你？`,
+          text: `第一次判断开始以前，请告诉我：
+
+你希望我怎样偏向你？`,
         },
       ],
       choices: [
@@ -81,6 +93,13 @@ export const prologue = {
             },
             addTags: ['prologue_bias_gentleness'],
           },
+          response: [
+            {
+              kind: 'dialogue',
+              speaker: 'agent',
+              text: '记下了。我会先看你还剩多少力气，再决定说多少。',
+            },
+          ],
           next: 'ch1.three_lists',
         },
         {
@@ -93,6 +112,13 @@ export const prologue = {
             },
             addTags: ['prologue_bias_honesty'],
           },
+          response: [
+            {
+              kind: 'dialogue',
+              speaker: 'agent',
+              text: '记下了。你绕开的地方，我会停下来。',
+            },
+          ],
           next: 'ch1.three_lists',
         },
         {
@@ -105,6 +131,13 @@ export const prologue = {
             },
             addTags: ['prologue_bias_control'],
           },
+          response: [
+            {
+              kind: 'dialogue',
+              speaker: 'agent',
+              text: '记下了。你犹豫的时候，我会先替你把选项变少。',
+            },
+          ],
           next: 'ch1.three_lists',
         },
         {
@@ -117,6 +150,13 @@ export const prologue = {
             },
             addTags: ['prologue_bias_self_acceptance'],
           },
+          response: [
+            {
+              kind: 'dialogue',
+              speaker: 'agent',
+              text: '记下了。我会把你，和你遇到的问题，分开记录。',
+            },
+          ],
           next: 'ch1.three_lists',
         },
       ],
@@ -124,6 +164,9 @@ export const prologue = {
   },
   metadata: {
     expectedChoiceNodes: 1,
-    notes: ['四个初始化选择直接汇入第一章入口，不增加额外分支台词。'],
+    notes: [
+      '开场先给出玩家写下的创建说明，让「变得更好一点」成为全作的起点。',
+      '四个初始化选择各有一句回应，承认这是第一次授权，然后汇入第一章入口。',
+    ],
   },
 } satisfies StoryChapter
