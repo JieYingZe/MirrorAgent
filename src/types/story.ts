@@ -90,6 +90,12 @@ export type BaseBlock = {
    */
   pacing?: 'normal' | 'slow' | 'instant'
   emphasis?: 'normal' | 'muted' | 'strong' | 'warning'
+  /**
+   * 显示完以后，这一块必须独自停留的毫秒数（N03）。
+   *
+   * 期间点击不会推进，自动播放也至少等这么久。正文写着「停顿两秒」时，就真的停两秒。
+   */
+  holdAfterMs?: number
 }
 
 export type NarrationBlock = BaseBlock & {
@@ -112,6 +118,8 @@ export type SystemBlock = BaseBlock & {
   lines: Array<{
     label?: string
     value: string
+    /** 这一行是活的：`countdown` 从 value 写的秒数走到 0。只影响显示，不替玩家做任何事。 */
+    live?: 'countdown'
   }>
 }
 
@@ -201,6 +209,7 @@ export type StoryChoiceType = 'roleplay' | 'exploration' | 'key' | 'final'
 
 export type ChoiceUiHints = {
   emphasis?: 'normal' | 'primary' | 'danger'
+  /** 需要按住才会提交（N03）。不弹出第二个确认框。 */
   confirm?: boolean
 }
 
@@ -217,11 +226,32 @@ export type StoryChoice = {
   ui?: ChoiceUiHints
 }
 
+/**
+ * 镜中人在这个节点里的站位（M01）。
+ *
+ * `absent` 镜子空着；`other` 旁边多一个「对方」的轮廓；`beside` 旁边多一个更好的你；
+ * `overlap` 与你重叠；`watching` 在看着你。
+ */
+export type MirrorHint = 'absent' | 'other' | 'beside' | 'overlap' | 'watching'
+
+/**
+ * 界面演出提示（N03）。
+ *
+ * 剧本写的是界面的行为 —— 按钮没有响应、界面被缩窄、屏幕中央只剩一行字 ——
+ * 这些字段让界面照着做。只影响呈现，不影响路由、变量和可选范围：
+ * 任何一条提示都不能让玩家失去一个本来可以选的选项。
+ */
 export type NodeUiHints = {
   mode?: 'normal' | 'control' | 'ending'
   hideStatusPanel?: boolean
+  /** 系统替玩家突出一项；交出过人格辅助权限时，其余选项先被收起，可随时展开。 */
   reduceChoices?: boolean
+  /** 选项出现以后仍被锁住的秒数，对应正文里的「安全暂停」。 */
+  lockChoicesSeconds?: number
   transition?: 'normal' | 'slow' | 'abrupt'
+  /** `bare` 屏幕上只剩文字；`confront` 人像居中，选项排在它面前。 */
+  layout?: 'bare' | 'confront'
+  mirror?: MirrorHint
 }
 
 export type StoryNodeRole = 'scene' | 'branch' | 'merge' | 'ending_gate'
@@ -262,6 +292,8 @@ export type StoryChapterMeta = {
   order: number
   title: string
   shortTitle: string
+  /** 这一章里玩家会被请求交出的是哪一种权限，显示在章节卡上。 */
+  permission: string
   entryNodeId: StoryNodeId
   /** 只保存资源键，具体路径由视觉层决定（V02）。 */
   backgroundKey: string

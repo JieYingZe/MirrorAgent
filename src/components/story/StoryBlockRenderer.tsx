@@ -4,6 +4,7 @@ import {
   DividerBlockView,
   NarrationBlockView,
   QuoteBlockView,
+  speakerLabelOf,
 } from './TextBlocks'
 import {
   DocumentBlockView,
@@ -23,15 +24,18 @@ import type { BlockRevealState, SequenceRevealState } from './blockReveal'
 export function StoryBlockRenderer({
   block,
   reveal,
+  continued,
 }: {
   block: StoryBlock
   reveal?: BlockRevealState
+  /** 与上一块是同一个人在说话。 */
+  continued?: boolean
 }) {
   switch (block.kind) {
     case 'narration':
       return <NarrationBlockView block={block} reveal={reveal} />
     case 'dialogue':
-      return <DialogueBlockView block={block} reveal={reveal} />
+      return <DialogueBlockView block={block} reveal={reveal} continued={continued} />
     case 'system':
       return <SystemBlockView block={block} reveal={reveal} />
     case 'record':
@@ -45,6 +49,17 @@ export function StoryBlockRenderer({
     case 'divider':
       return <DividerBlockView block={block} reveal={reveal} />
   }
+}
+
+function isContinued(blocks: readonly StoryBlock[], index: number): boolean {
+  const previous = blocks[index - 1]
+  const current = blocks[index]
+
+  return (
+    previous?.kind === 'dialogue' &&
+    current.kind === 'dialogue' &&
+    speakerLabelOf(previous) === speakerLabelOf(current)
+  )
 }
 
 type StoryBlockListProps = {
@@ -71,21 +86,25 @@ export function StoryBlockList({ blocks, idPrefix, className, reveal }: StoryBlo
     <div className={className} data-reading={reading ? 'active' : undefined}>
       {blocks.map((block, index) => {
         const key = block.id ?? `${idPrefix}-${index}`
+        const continued = isContinued(blocks, index)
 
         if (!reveal || reveal.sequenceComplete || index < reveal.blockIndex) {
-          return <StoryBlockRenderer key={key} block={block} />
+          return <StoryBlockRenderer key={key} block={block} continued={continued} />
         }
 
         if (index > reveal.blockIndex) return null
 
         const blockPlan = reveal.plan.blocks[index]
 
-        if (!blockPlan) return <StoryBlockRenderer key={key} block={block} />
+        if (!blockPlan) {
+          return <StoryBlockRenderer key={key} block={block} continued={continued} />
+        }
 
         return (
           <StoryBlockRenderer
             key={key}
             block={block}
+            continued={continued}
             reveal={{
               plan: blockPlan,
               revealed: reveal.revealed,

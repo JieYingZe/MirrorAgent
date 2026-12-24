@@ -1,0 +1,216 @@
+/*
+  字体随包发布，只含本作用到的字（见 scripts/subset-fonts.mjs）。
+  分工：衬线是叙述者与标题，无衬线是 Mirror Agent 和界面。
+*/
+@font-face {
+  font-family: 'Mirror Serif';
+  src: url('../assets/fonts/serif-sc.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mirror Sans';
+  src: url('../assets/fonts/sans-sc.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mirror Display';
+  src: url('../assets/fonts/display-latin.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* 房间：近黑的蓝灰，取自背景图的暗部。 */
+  --night: #05070b;
+  --night-raised: #0b1018;
+  --glass: rgba(150, 180, 225, 0.055);
+
+  /* 三级文字，在最亮的一档背景上都不低于 4.5:1。 */
+  --text: #e2e9f3;
+  --text-soft: #b1bccd;
+  --text-faint: #909db1;
+
+  --line: rgba(170, 195, 232, 0.16);
+  --line-strong: rgba(180, 204, 240, 0.34);
+
+  /* 镜框右缘那道光。整套界面只有这一个强调色，也只用在「此刻有反应的边」上。 */
+  --edge: #cfe0ff;
+  --edge-glow: rgba(150, 188, 255, 0.5);
+  --warn: #e0a596;
+  --warn-line: rgba(224, 165, 150, 0.4);
+
+  --serif: 'Mirror Serif', 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+  --sans: 'Mirror Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --display: 'Mirror Display', 'Mirror Serif', Georgia, serif;
+
+  --reading: 1.125rem;
+  --small: 0.875rem;
+  --micro: 0.8125rem;
+
+  /* 玻璃是直角的，只磨掉一点边。 */
+  --corner: 3px;
+
+  --quick: 180ms cubic-bezier(0.2, 0, 0.2, 1);
+  --calm: 520ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  --slow: 1200ms cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --gutter: clamp(20px, 5.2vw, 88px);
+}
+
+.app-shell[data-text-size='large'] {
+  --reading: 1.3125rem;
+  --small: 1rem;
+  --micro: 0.9375rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+/* 1440 以内是 16px；更宽的屏幕上整套尺寸一起放大，不让正文缩在角落里。 */
+html {
+  font-size: clamp(100%, 8px + 0.55vw, 125%);
+}
+
+body {
+  background: var(--night);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+ul,
+blockquote,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 1px solid var(--edge);
+  outline-offset: 3px;
+}
+
+/*
+  正文不可划选：整片空白都是「点一下读下一段」的热区，双击会先把一段话反白。
+  例外是错误信息与输入框。
+*/
+.app-shell,
+.startup-gate {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.error__message,
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.app-shell {
+  position: relative;
+  height: 100dvh;
+  isolation: isolate;
+}
+
+.screen {
+  position: relative;
+  z-index: 2;
+  height: 100dvh;
+}
+
+/* 只给屏幕阅读器：不占布局，但仍然在无障碍树里。 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 还没显示到的文字：占位但不可见，换行位置从一开始就固定。 */
+[data-pending='true'] {
+  visibility: hidden;
+}
+
+/* 细滚动条：只在需要时提示位置。 */
+.reader,
+.ending,
+.dialog__body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(170, 195, 232, 0.24) transparent;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}

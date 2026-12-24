@@ -445,6 +445,7 @@ Mirror Agent主动展开了最后两条消息。`,
           next: 'ch2.stop_analysis_result',
         },
       ],
+      ui: { mirror: 'other' },
     },
 
     'ch2.analyze_other_result': {
@@ -666,6 +667,7 @@ Mirror Agent主动展开了最后两条消息。`,
         },
       ],
       next: 'ch2.sending_interface',
+      ui: { mirror: 'other' },
     },
 
     'ch2.stop_analysis_result': {

@@ -1,6 +1,5 @@
-import type { ImageSceneKey, SceneKey, SceneVisual } from '../types/visual'
+import type { ImageRegion, ImageSceneKey, SceneKey, SceneVisual } from '../types/visual'
 
-import bgStartDesktop from '../assets/backgrounds/desktop/bg-start.webp'
 import bgPrologueDesktop from '../assets/backgrounds/desktop/bg-prologue.webp'
 import bgEfficiencyDesktop from '../assets/backgrounds/desktop/bg-efficiency.webp'
 import bgRelationshipDesktop from '../assets/backgrounds/desktop/bg-relationship.webp'
@@ -8,7 +7,6 @@ import bgPerfectSelfDesktop from '../assets/backgrounds/desktop/bg-perfect-self.
 import bgControlDesktop from '../assets/backgrounds/desktop/bg-control.webp'
 import bgEndingDesktop from '../assets/backgrounds/desktop/bg-ending.webp'
 
-import bgStartMobile from '../assets/backgrounds/mobile/bg-start-mobile.webp'
 import bgPrologueMobile from '../assets/backgrounds/mobile/bg-prologue-mobile.webp'
 import bgEfficiencyMobile from '../assets/backgrounds/mobile/bg-efficiency-mobile.webp'
 import bgRelationshipMobile from '../assets/backgrounds/mobile/bg-relationship-mobile.webp'
@@ -27,34 +25,25 @@ import bgEndingMobile from '../assets/backgrounds/mobile/bg-ending-mobile.webp'
  * 不会一次性加载全部十二张。
  */
 
-/** 必须与 global.css 里的移动端断点一致，否则会下错图。 */
+/** 必须与 styles/scene.css 里的移动端断点一致，否则会下错图。 */
 export const MOBILE_SCENE_MEDIA = '(max-width: 768px)'
 
-/**
- * object-position 说明。
- *
- * 视口比桌面图更窄（≈16:9 以下）时只会横向裁剪，图片中心始终落在视口中心，
- * 所以横向百分比是可预期的；`bg-start` 的画面标题恰好结束在图片 50% 处，
- * 开始页遮罩的横向拐点也就定在 50%，两边一起决定了它会不会露出来。
- */
+/** 视口比桌面图更窄时只会横向裁剪，横向百分比决定保留哪一侧。 */
 const SCENE_VISUALS: Record<ImageSceneKey, SceneVisual> = {
   start: {
     key: 'start',
-    desktopSrc: bgStartDesktop,
-    mobileSrc: bgStartMobile,
     /*
-      这张不是氛围底图，是开始页成稿：英文标题、中文标题、副标题、右侧终端
-      及其中的中文、渐变与光效都画在图里，是有意保留的可见内容。
+      与序章是同一个房间、同一张图（V04）。
 
-      因此它是唯一一个用 `object-fit: contain` 完整显示的场景（见 global.css 里
-      按 data-scene-key='start' 的规则），不透明度保持 1，也不叠全局暗色层。
-      既然不裁剪，`objectPosition` 对它就没有作用，留 50% 只是保持字段完整。
-
-      序章不用这张图，用没有海报文字的 `prologue`。
+      原来的开始页是一张含标题与宣传语的成稿，只能整张 contain 显示，
+      文字既不清晰也读不到。现在标题是真正的 DOM 文字，
+      图片只负责那面镜子，镜中人就站在里面。成稿移到了 design/ui-mockups/。
     */
-    desktop: { objectPosition: '50% 50%', opacity: 1 },
+    desktopSrc: bgPrologueDesktop,
+    mobileSrc: bgPrologueMobile,
+    desktop: { objectPosition: '100% 50%', opacity: 1 },
     mobile: { objectPosition: '50% 50%', opacity: 1 },
-    description: '开始页成稿：暗房中的发光终端与镜面，含标题与副标题',
+    description: '开始页：暗房中的一面镜子',
   },
   prologue: {
     key: 'prologue',
@@ -107,6 +96,20 @@ const SCENE_VISUALS: Record<ImageSceneKey, SceneVisual> = {
     desktop: { objectPosition: '50% 50%', opacity: 0.95 },
     mobile: { objectPosition: '50% 52%', opacity: 0.6 },
     description: '人站在巨大镜面前，镜中是数据化轮廓',
+  },
+}
+
+/** 开始页那面镜子在图里的位置：镜中人站在这里。position 与上面的 objectPosition 一致。 */
+export const START_MIRROR_REGIONS: Record<'desktop' | 'mobile', ImageRegion> = {
+  desktop: {
+    image: { width: 1672, height: 941 },
+    position: { x: 1, y: 0.5 },
+    box: { x: 1060, y: 170, width: 440, height: 740 },
+  },
+  mobile: {
+    image: { width: 941, height: 1672 },
+    position: { x: 0.5, y: 0.5 },
+    box: { x: 560, y: 210, width: 330, height: 560 },
   },
 }
 

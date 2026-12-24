@@ -1,18 +1,20 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import StartPage from './pages/StartPage'
 import GamePage from './pages/GamePage'
 import EndingPage from './pages/EndingPage'
 import DataErrorPage from './pages/DataErrorPage'
+import { ChapterCard } from './pages/ChapterCard'
 import type {
   EndingDefinition,
   EndingVariant,
+  FinalChoiceId,
   StoryBlock,
   StoryChapterMeta,
   StoryChoice,
   StoryNode,
   StoryState,
 } from './types/story'
-import type { SceneImageStatus, SceneSurface } from './types/visual'
+import type { SceneKey, SceneSurface } from './types/visual'
 import type { BgmScene } from './types/audio'
 import type { EndingResolution } from './utils/story'
 import {
@@ -29,6 +31,10 @@ import {
   responseSequenceKey,
   saveStorySave,
 } from './utils/story'
+import { chapterMetaList } from './data/story'
+import { deriveAiStatusItems } from './utils/aiStatus'
+import { deriveMirrorTraits } from './utils/mirror/mirrorTraits'
+import { archiveRun, loadArchive, saveArchive } from './utils/mirrorArchive'
 import { resolveSceneKey } from './utils/visualScene'
 import { resolveBgmTrack } from './utils/audio/bgmScene'
 import { shouldPlayControlWarning } from './utils/audio/sfxTriggers'
@@ -37,9 +43,12 @@ import { useUserPreferences } from './hooks/useUserPreferences'
 import { useBgmPlayer } from './hooks/useBgmPlayer'
 import { useSfxPlayer } from './hooks/useSfxPlayer'
 import { useOneShotSfx, useTypingSfx } from './hooks/useSfxTriggers'
+import { useObservation } from './hooks/useObservation'
 import { SceneBackground } from './components/visual/SceneBackground'
 import { StartupGate } from './components/audio/StartupGate'
-import { AudioToggles } from './components/audio/AudioToggles'
+import { MirrorStage } from './components/mirror/MirrorStage'
+import { pulseMirror } from './components/mirror/mirrorSignals'
+import { SettingsDialog } from './components/overlay/SettingsDialog'
 
 type Screen = 'start' | 'game' | 'ending'
 
@@ -135,13 +144,24 @@ export default function App() {
   const [ending, setEnding] = useState<EndingStage | null>(boot.ending)
   const [dataError, setDataError] = useState<string | null>(null)
 
-  /**
-   * 当前场景图片的加载状态（V02）。
-   *
-   * 只有开始页会用到：它的可见标题与说明都在 `bg-start` 成稿里，
-   * 成稿显示不出来时页面需要退回一套可见文字兜底。
-   */
-  const [sceneImageStatus, setSceneImageStatus] = useState<SceneImageStatus>('loading')
+  /** 章节卡已经放过的章节；只属于这一次会话，刷新后回到章节入口会再放一次。 */
+  const [cardDoneFor, setCardDoneFor] = useState<string | null>(null)
+  /** 正指着或按着的最终行为：镜中人先演给你看，松开就收回。 */
+  const [previewFinal, setPreviewFinal] = useState<FinalChoiceId | null>(null)
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  /** 镜像档案（N04）：跨轮次保留，重新初始化不清除。 */
+  const [archive, setArchive] = useState(() => {
+    const loaded = loadArchive()
+
+    // 带着通关存档从旧版本升级上来：那一次也应该在档案里。
+    if (!boot.ending || loaded.reached[boot.ending.resolution.variantId]) return loaded
+
+    const next = archiveRun(loaded, boot.ending.resolution.variantId, boot.state.visitedNodeIds)
+    saveArchive(next)
+    return next
+  })
+  /** 观察记录（N01）：只属于这一轮，独立于剧情存档。 */
+  const { observation, api: observe } = useObservation(screen === 'game')
 
   /**
    * 本地用户偏好（I01 自动播放 + A01 音频）。
@@ -201,19 +221,6 @@ export default function App() {
   /** 打字机音效：被动订阅阅读揭示进度，不参与也不影响阅读推进。 */
   const handleReadingReveal = useTypingSfx(playSfx)
 
-  /**
-   * 切换节点后把阅读区域滚回顶部。
-   *
-   * 显示选项专属回应时不滚：此时正文没有换，回应接在原文下面逐段显示，
-   * 拉回顶部反而会把刚出现的回应推出视野。回应结束、真正换到下一个稳定节点时，
-   * 这个 effect 会因为 responseStage 变回 null 再跑一次。
-   */
-  useEffect(() => {
-    if (responseStage) return
-
-    window.scrollTo({ top: 0 })
-  }, [state.currentNodeId, responseStage])
-
   /** 统一的数据错误出口：界面只显示“实验数据损坏”，细节留给开发控制台。 */
   function reportDataError(detail: string) {
     console.error(`[story] ${detail}`)
@@ -254,6 +261,13 @@ export default function App() {
     setState(completed)
     setEnding({ resolution, definition: lookup.ending, variant: lookup.variant })
     saveStorySave(completed)
+
+    if (!state.completed) {
+      const nextArchive = archiveRun(archive, resolution.variantId, completed.visitedNodeIds)
+      setArchive(nextArchive)
+      saveArchive(nextArchive)
+    }
+
     return true
   }
 
@@ -262,6 +276,8 @@ export default function App() {
     setResponseStage(null)
     setEnding(null)
     setDataError(null)
+    setCardDoneFor(null)
+    setPreviewFinal(null)
   }
 
   /**
@@ -270,8 +286,8 @@ export default function App() {
    * 先清除旧剧情存档，再建立全新初始状态并直接进入序章；
    * 清除或保存失败时，内存中的重新初始化仍然成功。
    *
-   * 只清剧情存档。自动播放与音频偏好在另一个存储键里，由 useUserPreferences 持有，
-   * 这里既不读也不写，因此重新初始化不会把静音状态或音量改回默认值。
+   * 只清剧情存档与这一轮的观察记录。用户偏好与镜像档案各有自己的存储键，
+   * 这里既不读也不写，因此重新初始化不会把静音状态、音量或档案改回默认值。
    */
   function handleStartNewRun() {
     playAction('start_new_run')
@@ -279,6 +295,7 @@ export default function App() {
 
     const fresh = createInitialStoryState()
 
+    observe.start()
     clearSessionUi()
     setResumable(null)
     // 新的一轮不存在「恢复点」，第四章警告等一次性场景音效重新可用。
@@ -294,6 +311,7 @@ export default function App() {
     if (!resumable) return
 
     playAction('resume_run')
+    observe.resume()
     clearSessionUi()
     setRestoredNodeId(resumable.currentNodeId)
     setState(resumable)
@@ -354,6 +372,16 @@ export default function App() {
 
     // 正式状态先提交并保存：即使玩家还在读选项专属回应，刷新也只会前进不会回退。
     if (!commitStoryState(result.state)) return
+
+    pulseMirror()
+
+    // 状态文案换档时在日志里记一行；没有换档就什么都不写。
+    const before = deriveAiStatusItems(state.stats)
+    observe.shift(
+      deriveAiStatusItems(result.state.stats)
+        .filter((item, index) => item.value !== before[index].value)
+        .map(({ label, value }) => ({ label, value })),
+    )
 
     // 有专属回应时先停留在原节点显示回应，玩家点击继续后才显示新节点。
     setResponseStage(
@@ -456,10 +484,10 @@ export default function App() {
         return (
           <StartPage
             canContinue={resumable !== null}
-            // 只在明确失败时退回可见文字：加载中仍然等成稿，不闪一次兜底再收回去。
-            backgroundUnavailable={sceneImageStatus === 'failed' || sceneImageStatus === 'unavailable'}
+            archive={archive}
             onStart={handleStartNewRun}
             onContinue={handleResume}
+            onOpenSettings={() => setSettingsOpen(true)}
           />
         )
 
@@ -470,11 +498,24 @@ export default function App() {
             variant={view.stage.variant}
             resolution={view.stage.resolution}
             state={state}
+            observation={observation}
+            archive={archive}
             onRestart={handleStartNewRun}
+            onOpenSettings={() => setSettingsOpen(true)}
           />
         )
 
       case 'game':
+        if (cardChapter) {
+          return (
+            <ChapterCard
+              key={cardChapter.id}
+              chapter={cardChapter}
+              onDone={() => setCardDoneFor(cardChapter.id)}
+            />
+          )
+        }
+
         return (
           <GamePage
             node={view.node}
@@ -484,15 +525,15 @@ export default function App() {
             currentStats={state.stats}
             responseBlocks={responseStage?.blocks ?? null}
             responseKey={responseStage?.sequenceKey ?? null}
-            autoplayEnabled={preferences.autoplayEnabled}
+            preferences={preferences}
+            alreadyRead={archive.readNodeIds.includes(view.node.id)}
+            log={observation.log}
+            observe={observe}
             onAutoplayEnabledChange={handleAutoplayEnabledChange}
-            // 剧情页把音频开关排进自己的顶栏，因此需要这几个转发值（V03）。
-            bgmEnabled={!preferences.bgmMuted}
-            sfxEnabled={!preferences.sfxMuted}
-            onBgmEnabledChange={handleBgmEnabledChange}
-            onSfxEnabledChange={handleSfxEnabledChange}
+            onOpenSettings={() => setSettingsOpen(true)}
             onChoose={handleChoose}
             onContinue={handleContinue}
+            onPreviewFinal={setPreviewFinal}
             onReadingReveal={handleReadingReveal}
           />
         )
@@ -501,18 +542,80 @@ export default function App() {
 
   const view = resolveScreenView()
   const surface: SceneSurface = view.surface
+
+  /*
+    进入新一章时先放章节卡（N07）。
+
+    判断只看「现在正停在这一章的入口节点上」，不认识具体节点 ID；
+    从章节中途的存档恢复时不满足条件，直接回到正文。
+  */
+  const cardChapter =
+    view.surface === 'game' &&
+    !responseStage &&
+    view.node.id === view.chapter.entryNodeId &&
+    cardDoneFor !== view.chapter.id
+      ? view.chapter
+      : null
   /*
     背景只认场景键（V02）。
 
     剧情侧唯一的输入是章节的 backgroundKey，所以同一章内换节点、进分支、
     分支汇流拿到的都是同一个键，图片不会重复加载；
-    开始页与序章同为 start、第五章与结局页同为 ending，两处交界也不换图。
+    第五章与结局页同为 ending，交界处不换图。
     从存档恢复时这里直接读当前节点所属章节，不会先经过开始页的背景。
   */
   const sceneKey = resolveSceneKey(
     surface,
     view.surface === 'game' ? view.chapter.backgroundKey : undefined,
   )
+
+  /** 读到这一章时悄悄把下一章的背景取回来，换章时不必等。 */
+  function resolveNextSceneKey(): SceneKey | null {
+    const order = view.surface === 'game' ? view.chapter.order : view.surface === 'start' ? -1 : null
+    const next = order === null ? undefined : chapterMetaList[order + 1]
+    return next ? resolveSceneKey('game', next.backgroundKey) : null
+  }
+
+  /*
+    镜中人的外观（M01）：四个变量加上当前的站位提示。
+    用已提交的最新状态，因此按下选项的那一刻它就开始变化。
+  */
+  function resolveMirrorTraits() {
+    if (view.surface === 'start') {
+      // 有存档时，镜子里还是上次离开时的那个人。
+      return deriveMirrorTraits(
+        resumable
+          ? {
+              surface: 'game',
+              stats: resumable.stats,
+              choiceCount: resumable.choiceHistory.length,
+              chapterOrder: 0,
+            }
+          : { surface: 'start', stats: state.stats, choiceCount: 0, chapterOrder: 0 },
+      )
+    }
+
+    if (view.surface !== 'game') {
+      return deriveMirrorTraits({
+        surface: view.surface,
+        stats: state.stats,
+        choiceCount: state.choiceHistory.length,
+        chapterOrder: 5,
+        ending: view.surface === 'ending' ? view.stage.variant.id : undefined,
+      })
+    }
+
+    return deriveMirrorTraits({
+      surface: 'game',
+      stats: state.stats,
+      choiceCount: state.choiceHistory.length,
+      chapterOrder: view.chapter.order,
+      mode: cardChapter ? undefined : view.node.ui?.mode,
+      hint: cardChapter ? undefined : view.node.ui?.mirror,
+      finalChoice: state.finalChoice ?? previewFinal ?? undefined,
+      previewing: state.finalChoice === undefined && previewFinal !== null,
+    })
+  }
 
   /*
     当前音频场景（A02）。
@@ -557,7 +660,10 @@ export default function App() {
     bgm-ending 与页面自身的视觉过渡，这里不再有任何结局相关的触发。
   */
   const controlWarningActive =
-    !gateOpen && view.surface === 'game' && shouldPlayControlWarning(view.node.id, restoredNodeId)
+    !gateOpen &&
+    view.surface === 'game' &&
+    !cardChapter &&
+    shouldPlayControlWarning(view.node.id, restoredNodeId)
 
   useOneShotSfx(
     controlWarningActive,
@@ -634,25 +740,18 @@ export default function App() {
         遮罩显示期间用 inert 关掉整个业务层：下面的按钮既点不到也 Tab 不到，
         屏幕阅读器同样读不到，遮罩才真的是模态的。
       */}
-      <div className="app-shell" inert={gateOpen}>
-        <SceneBackground
-          sceneKey={sceneKey}
-          surface={surface}
-          onImageStatusChange={setSceneImageStatus}
-        />
+      <div className="app-shell" data-text-size={preferences.textSize} inert={gateOpen}>
+        <SceneBackground sceneKey={sceneKey} surface={surface} preloadKey={resolveNextSceneKey()} />
+        <MirrorStage traits={resolveMirrorTraits()} />
         {renderScreen(view)}
 
-        {/*
-          开始页与结局页仍然把开关固定在右上角：这两页没有顶栏，也没有会被
-          悬浮控件挡住的结构。剧情页有自己的顶栏，开关排在那里（V03），
-          所以这里不再渲染，免得同一组开关在同一页出现两次。
-        */}
-        {!gateOpen && view.surface !== 'game' && (
-          <AudioToggles
-            bgmEnabled={!preferences.bgmMuted}
-            sfxEnabled={!preferences.sfxMuted}
+        {settingsOpen && (
+          <SettingsDialog
+            preferences={preferences}
             onBgmEnabledChange={handleBgmEnabledChange}
             onSfxEnabledChange={handleSfxEnabledChange}
+            onChange={updatePreferences}
+            onClose={() => setSettingsOpen(false)}
           />
         )}
       </div>

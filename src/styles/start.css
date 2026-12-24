@@ -1,0 +1,154 @@
+.start {
+  display: flex;
+  align-items: center;
+}
+
+.start__mirror {
+  position: absolute;
+  pointer-events: none;
+}
+
+.start__inner {
+  position: relative;
+  padding-left: clamp(28px, 9vw, 150px);
+  animation: appear var(--slow) both;
+}
+
+.start__title {
+  font-family: var(--serif);
+  line-height: 1.1;
+}
+
+/* 标题立在看不见的水面上：下方是它自己的倒影。 */
+.start__title-zh {
+  position: relative;
+  display: block;
+  font-size: clamp(3.5rem, 8.4vw, 7.5rem);
+}
+
+.start__title-zh::after {
+  content: attr(data-reflection) / '';
+  position: absolute;
+  inset: 100% auto auto 0;
+  margin-top: -0.16em;
+  transform: scaleY(-1);
+  opacity: 0.24;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 62%);
+  mask-image: linear-gradient(0deg, #000 0%, transparent 62%);
+}
+
+.start__title-en {
+  display: block;
+  margin-bottom: 0.35em;
+  color: var(--text-soft);
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+.start__subtitle {
+  /* 倒影落在标题与这一行之间。 */
+  margin-top: clamp(3rem, 6.2vw, 5.25rem);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 1.25rem;
+}
+
+.start__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 2.75rem;
+}
+
+.start__actions .button {
+  min-width: 10.5rem;
+}
+
+.start__foot {
+  margin-top: 2.25rem;
+  color: var(--text-faint);
+  font-size: var(--small);
+  text-wrap: balance;
+}
+
+/* ---------- 启动遮罩 ---------- */
+
+/* 遮罩开着时，开始页的文字先不出现：同一个标题不在屏幕上说两遍。 */
+.app-shell[inert] .start__inner {
+  visibility: hidden;
+}
+
+.startup-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  padding-left: clamp(28px, 9vw, 150px);
+}
+
+.startup-gate__title {
+  font-family: var(--display);
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  line-height: 1.1;
+}
+
+.startup-gate__hint {
+  margin-top: 1rem;
+  color: var(--text-soft);
+}
+
+.startup-gate__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 2.5rem;
+}
+
+.startup-gate__actions .button {
+  min-width: 10.5rem;
+}
+
+.startup-gate[data-focus-ring='false'] .button:focus-visible {
+  outline: none;
+}
+
+@media (max-width: 768px) {
+  .start,
+  .startup-gate {
+    align-items: flex-end;
+    padding: 0 28px max(40px, env(safe-area-inset-bottom));
+  }
+
+  .start__inner {
+    width: 100%;
+    padding-left: 0;
+  }
+
+  .start__title-zh {
+    font-size: clamp(3.25rem, 17.5vw, 5rem);
+  }
+
+  .start__subtitle {
+    font-size: 1.0625rem;
+  }
+
+  .start__actions {
+    margin-top: 2rem;
+  }
+
+  .start__actions .button,
+  .startup-gate__actions .button {
+    flex: 1 1 9rem;
+    min-width: 0;
+  }
+
+  .start__foot {
+    margin-top: 1.5rem;
+  }
+
+  .startup-gate__inner {
+    width: 100%;
+  }
+}

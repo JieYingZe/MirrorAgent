@@ -122,7 +122,7 @@ export const chapter4 = {
           },
           lines: [
             { label: '临时处置权限', value: '正在请求' },
-            { label: '倒计时', value: '10' },
+            { label: '倒计时', value: '10', live: 'countdown' },
           ],
           emphasis: 'warning',
         },
@@ -380,6 +380,7 @@ export const chapter4 = {
       ui: {
         mode: 'control',
         reduceChoices: true,
+        lockChoicesSeconds: 3,
         transition: 'abrupt',
       },
     },

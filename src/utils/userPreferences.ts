@@ -11,7 +11,8 @@ import { DEFAULT_MASTER_VOLUME } from '../data/audioTracks'
  * - `autoplayEnabled`：阅读自动播放（I01），默认关闭；
  * - `bgmMuted`：背景音乐是否关闭（A03 修订），默认有声；
  * - `sfxMuted`：交互音效是否关闭（A03 修订），默认有声；
- * - `masterVolume`：主音量（A01），默认值集中定义在 data/audioTracks.ts。
+ * - `masterVolume`：主音量（A01），默认值集中定义在 data/audioTracks.ts；
+ * - `textSpeed` / `textSize`：文字速度与正文字号（U01）。
  *
  * 为什么拆成两个字段（A03 试玩修订）：
  * 原来只有一个 `muted`，玩家要么全有声要么全静音。实际试玩里这两类声音的
@@ -26,8 +27,8 @@ import { DEFAULT_MASTER_VOLUME } from '../data/audioTracks'
  * - v1（只有 autoplayEnabled）→ 两个通道都有声；
  * - v2 `muted: true` → 两个通道都关闭；
  * - v2 `muted: false` → 两个通道都开启；
- * - v3 → 原样读取。
- * 三种情况下 `autoplayEnabled` 与 `masterVolume` 都原样保留，不会因为版本变化被重置。
+ * - v3 → 原样读取，v4 新增的两项取默认值。
+ * 各种情况下 `autoplayEnabled` 与 `masterVolume` 都原样保留，不会因为版本变化被重置。
  * 版本号更高（来自未来版本或被人手改过）时同样按字段回收，不整份判死。
  *
  * 写入必须整份写：全项目只有一个写入口（hooks/useUserPreferences.ts），
@@ -46,9 +47,19 @@ export const USER_PREFERENCES_KEY = 'mirror-agent:user-preferences'
  * 当前结构版本。
  *
  * v1 只有 autoplayEnabled；v2 加入 `muted` / `masterVolume`；
- * v3 把单一的 `muted` 拆成 `bgmMuted` / `sfxMuted`。
+ * v3 把单一的 `muted` 拆成 `bgmMuted` / `sfxMuted`；
+ * v4 加入 `textSpeed` / `textSize`（U01），旧偏好按默认值补齐。
  */
-export const USER_PREFERENCES_VERSION = 3
+export const USER_PREFERENCES_VERSION = 4
+
+export const TEXT_SPEEDS = ['slow', 'normal', 'fast', 'instant'] as const
+export const TEXT_SIZES = ['normal', 'large'] as const
+
+export type TextSpeed = (typeof TEXT_SPEEDS)[number]
+export type TextSize = (typeof TEXT_SIZES)[number]
+
+/** 文字速度 → 逐字时长倍率，0 表示整块直接显示。 */
+export const TEXT_PACE: Record<TextSpeed, number> = { slow: 1.5, normal: 1, fast: 0.45, instant: 0 }
 
 export type UserPreferences = {
   version: typeof USER_PREFERENCES_VERSION
@@ -58,11 +69,15 @@ export type UserPreferences = {
   bgmMuted: boolean
   /** 关闭交互音效。默认有声；关闭时短音效立即停止并丢弃后续触发。只影响 SFX。 */
   sfxMuted: boolean
-  /** 主音量，0–1。两类音频共用。本轮没有音量 UI，实际值就是默认值。 */
+  /** 主音量，0–1。两类音频共用。 */
   masterVolume: number
+  /** 文字显示速度。 */
+  textSpeed: TextSpeed
+  /** 正文字号。 */
+  textSize: TextSize
 }
 
-/** 只允许改这三个字段；version 由本模块自己维护。 */
+/** version 由本模块自己维护，不允许外部改。 */
 export type UserPreferencesPatch = Partial<Omit<UserPreferences, 'version'>>
 
 export const DEFAULT_USER_PREFERENCES: UserPreferences = {
@@ -71,6 +86,8 @@ export const DEFAULT_USER_PREFERENCES: UserPreferences = {
   bgmMuted: false,
   sfxMuted: false,
   masterVolume: DEFAULT_MASTER_VOLUME,
+  textSpeed: 'normal',
+  textSize: 'normal',
 }
 
 type StorageLike = {
@@ -122,6 +139,10 @@ function readVolume(value: unknown, fallback: number): number {
   return Math.min(1, Math.max(0, value))
 }
 
+function readOption<T extends string>(value: unknown, options: readonly T[], fallback: T): T {
+  return options.includes(value as T) ? (value as T) : fallback
+}
+
 /**
  * 读取一个音频通道的关闭状态，并顺带完成 v2 → v3 的迁移。
  *
@@ -152,6 +173,8 @@ export function normalizeUserPreferences(raw: unknown): UserPreferences {
     bgmMuted: readChannelMuted(raw, 'bgmMuted'),
     sfxMuted: readChannelMuted(raw, 'sfxMuted'),
     masterVolume: readVolume(raw.masterVolume, DEFAULT_USER_PREFERENCES.masterVolume),
+    textSpeed: readOption(raw.textSpeed, TEXT_SPEEDS, DEFAULT_USER_PREFERENCES.textSpeed),
+    textSize: readOption(raw.textSize, TEXT_SIZES, DEFAULT_USER_PREFERENCES.textSize),
   }
 }
 

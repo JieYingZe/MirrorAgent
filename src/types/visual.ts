@@ -34,15 +34,6 @@ export type ImageSceneKey = Exclude<SceneKey, 'fallback'>
  */
 export type SceneSurface = 'start' | 'game' | 'ending' | 'error'
 
-/**
- * 当前场景图片的加载状态。
- *
- * 供页面决定要不要显示可见兜底：开始页的可见标题与说明写在背景成稿里，
- * 成稿加载不出来时页面上不能只剩两个孤零零的按钮。
- * `unavailable` 表示这个场景本来就没有图片资源（错误页的 `fallback`）。
- */
-export type SceneImageStatus = 'loading' | 'ready' | 'failed' | 'unavailable'
-
 /** 单个断点下的图片摆放方式。 */
 export type SceneImageTuning = {
   /** object-position，桌面与移动端可以不同。 */
@@ -60,4 +51,12 @@ export type SceneVisual = {
   mobile: SceneImageTuning
   /** 无障碍与调试用的中文场景名，不显示在界面上（图片层是纯装饰）。 */
   description: string
+}
+
+/** 背景图中的一块区域，坐标是图片自己的像素。 */
+export type ImageRegion = {
+  image: { width: number; height: number }
+  /** 与该图的 object-position 一致，0–1。 */
+  position: { x: number; y: number }
+  box: { x: number; y: number; width: number; height: number }
 }

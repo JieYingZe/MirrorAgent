@@ -308,6 +308,39 @@ function checkRoute(
   }
 }
 
+/** 停顿与锁定都会挡住玩家，上限写死在这里：演出可以慢，但不能让人以为坏了。 */
+const MAX_HOLD_MS = 4000
+const MAX_LOCK_SECONDS = 5
+
+/** 界面演出字段（N03）写错时不会报类型错误，只会让页面演得不对，所以单独检查。 */
+export function findStagingIssues(node: StoryNode): string[] {
+  const issues: string[] = []
+  const { ui } = node
+  const lock = ui?.lockChoicesSeconds
+
+  if (lock !== undefined && !(Number.isInteger(lock) && lock > 0 && lock <= MAX_LOCK_SECONDS)) {
+    issues.push(`节点 ${node.id}：lockChoicesSeconds 必须是 1–${MAX_LOCK_SECONDS} 的整数，当前为 ${lock}。`)
+  }
+  if ((ui?.layout === 'confront' || ui?.reduceChoices || lock) && !node.choices?.length) {
+    issues.push(`节点 ${node.id}：声明了选项演出，但没有任何选项。`)
+  }
+
+  for (const block of node.blocks) {
+    const hold = block.holdAfterMs
+    if (hold !== undefined && !(hold > 0 && hold <= MAX_HOLD_MS)) {
+      issues.push(`节点 ${node.id}：holdAfterMs 必须在 1–${MAX_HOLD_MS} 之间，当前为 ${hold}。`)
+    }
+    if (block.kind !== 'system') continue
+    for (const line of block.lines) {
+      if (line.live === 'countdown' && !(Number(line.value) > 0)) {
+        issues.push(`节点 ${node.id}：倒计时的值必须是正数，当前为「${line.value}」。`)
+      }
+    }
+  }
+
+  return issues
+}
+
 function checkRoutesAndChoices(
   errors: string[],
   warnings: string[],
@@ -315,6 +348,8 @@ function checkRoutesAndChoices(
   allChoices: Map<string, StoryChoice>,
 ): void {
   for (const node of allNodes.values()) {
+    errors.push(...findStagingIssues(node))
+
     if (node.next !== undefined) {
       checkRoute(errors, `节点 ${node.id} 的 next`, node.next, allNodes)
     }

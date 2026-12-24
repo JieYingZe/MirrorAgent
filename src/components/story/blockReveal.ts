@@ -34,7 +34,7 @@ export function revealedUnitCount(reveal: BlockRevealState | undefined, total: n
  * 未揭示单元的标记属性。
  *
  * 这些元素仍然参与布局并保留完整高度，只是不可见、不进无障碍树、不响应鼠标，
- * 所以逐条显示的过程中不会出现布局抖动。样式见 global.css 的 `[data-pending]`。
+ * 所以逐条显示的过程中不会出现布局抖动。样式见 styles/base.css 的 `[data-pending]`。
  */
 export function pendingAttr(unit: number, revealed: number): 'true' | undefined {
   return unit < revealed ? undefined : 'true'

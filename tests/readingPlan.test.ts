@@ -350,4 +350,16 @@ describe('buildSequencePlan', () => {
 
     expect(units.total).toBe(1)
   })
+
+  it('holdAfterMs 至少撑满这段时间，不会缩短原本更长的停顿', () => {
+    const quote: StoryBlock = { kind: 'quote', text: '你仍然拥有自由。' }
+    const natural = buildBlockRevealPlan(quote).interBlockDelay
+
+    expect(buildBlockRevealPlan(quote).holdAfterMs).toBe(0)
+    expect(buildBlockRevealPlan({ ...quote, holdAfterMs: 2000 })).toMatchObject({
+      holdAfterMs: 2000,
+      interBlockDelay: Math.max(2000, natural),
+    })
+    expect(buildBlockRevealPlan({ ...quote, holdAfterMs: 1 }).interBlockDelay).toBe(natural)
+  })
 })

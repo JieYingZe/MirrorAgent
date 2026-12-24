@@ -1,0 +1,274 @@
+.story-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.block {
+  max-width: 40rem;
+  font-size: var(--reading);
+  line-height: 1.95;
+  white-space: pre-line;
+  transition: opacity var(--calm);
+}
+
+.block__para {
+  display: block;
+}
+
+.block__para + .block__para {
+  margin-top: 0.62em;
+}
+
+/* 正在读的那一段最亮，读过的退后半步；整页读完后全部恢复。 */
+.story-blocks[data-reading='active'] > .block:not(:last-child) {
+  opacity: 0.66;
+}
+
+/* 叙述者。 */
+.block--narration,
+.block--quote {
+  font-family: var(--serif);
+}
+
+.block--quote {
+  padding: 0.4rem 0;
+  font-size: calc(var(--reading) * 1.28);
+  line-height: 1.8;
+}
+
+/* Mirror Agent：无衬线，左侧一条细线，像镜面的边。 */
+.block--dialogue {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.block--dialogue::before {
+  content: '';
+  position: absolute;
+  inset: 0.3em auto 0.3em 0;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.block--dialogue[data-continued='true'] {
+  margin-top: -0.75rem;
+}
+
+.block--dialogue[data-continued='true']::before {
+  top: -1rem;
+}
+
+.block__speaker {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--text-faint);
+  font-size: var(--small);
+}
+
+.block--dialogue-agent .block__speaker {
+  color: #a9bfe6;
+  font-family: var(--display);
+  font-size: calc(var(--small) + 0.125rem);
+}
+
+/* 你自己的话：没有线，退后一格，用叙述者的字体。 */
+.block--dialogue-player {
+  font-family: var(--serif);
+}
+
+.block--dialogue-player::before {
+  background: none;
+}
+
+.block--dialogue-player .block__speaker {
+  font-family: var(--serif);
+}
+
+.block--dialogue[data-delivery='warning']::before {
+  background: var(--warn-line);
+}
+
+/* ---------- 系统、记录、文件 ---------- */
+
+.block--system,
+.block--record,
+.block--document {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--corner);
+  background: rgba(13, 19, 30, 0.6);
+  font-size: calc(var(--reading) - 0.125rem);
+  line-height: 1.8;
+}
+
+.block--system[data-plain='true'] {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-soft);
+}
+
+.block--system[data-plain='true'] .block__line {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+
+.block__label {
+  margin-bottom: 0.5rem;
+  color: var(--text-soft);
+  font-size: var(--small);
+}
+
+.block__lines {
+  display: grid;
+}
+
+.block__line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.38rem 0;
+  border-top: 1px solid rgba(170, 195, 232, 0.09);
+}
+
+.block__line:first-child {
+  border-top: 0;
+}
+
+.block__line dt {
+  flex: none;
+  max-width: 50%;
+  color: var(--text-soft);
+}
+
+.block__line dd {
+  text-align: right;
+}
+
+.block__line dd:only-child {
+  text-align: left;
+}
+
+/* 事件记录的值常常是几行长文，左对齐更好读。 */
+.block--record .block__line {
+  display: grid;
+  grid-template-columns: minmax(5em, 9em) 1fr;
+}
+
+.block--record .block__line dt {
+  max-width: none;
+}
+
+.block--record .block__line dd {
+  text-align: left;
+}
+
+.block__text + .block__text {
+  margin-top: 0.5rem;
+}
+
+.block--document .block__text + .block__text {
+  margin-top: 0.15rem;
+}
+
+.block__section + .block__section {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(170, 195, 232, 0.09);
+}
+
+.block__heading {
+  margin-bottom: 0.25rem;
+  color: var(--text-soft);
+  font-size: var(--small);
+}
+
+.block--record-mirror {
+  font-family: var(--serif);
+}
+
+.block--system-warning,
+.block--warning {
+  border-color: var(--warn-line);
+}
+
+.block--system-warning .block__label,
+.block--system-warning .block__line dd {
+  color: var(--warn);
+}
+
+.countdown {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 消息 ---------- */
+
+.block--message {
+  width: fit-content;
+  min-width: 13rem;
+  max-width: min(30rem, 88%);
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px 14px 14px 3px;
+  background: rgba(22, 31, 47, 0.66);
+  font-size: calc(var(--reading) - 0.0625rem);
+  line-height: 1.75;
+}
+
+.block--message-self {
+  align-self: flex-end;
+  border-radius: 14px 14px 3px 14px;
+  background: rgba(58, 82, 126, 0.36);
+}
+
+.block--message .block__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.block__timestamp,
+.block__status {
+  color: var(--text-faint);
+  font-size: var(--micro);
+  font-variant-numeric: tabular-nums;
+}
+
+.block__status {
+  margin-top: 0.35rem;
+  text-align: right;
+}
+
+/* ---------- 其他 ---------- */
+
+.block--divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  color: var(--text-faint);
+  font-size: var(--small);
+}
+
+.block--divider::before,
+.block--divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.block--divider:empty::after {
+  display: none;
+}
+
+.block--muted {
+  color: var(--text-soft);
+}
+
+.block--strong {
+  color: #fff;
+}

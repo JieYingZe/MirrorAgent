@@ -8,13 +8,13 @@ type DataErrorPageProps = {
 /** 剧情数据异常时的可恢复兜底页，不做错误边界，只让玩家能回到开始页。 */
 export default function DataErrorPage({ message, onRestart }: DataErrorPageProps) {
   return (
-    <main className="screen screen--error fade-in">
+    <main className="screen screen--error">
       <div className="error__inner">
-        <p className="eyebrow">{dataErrorContent.eyebrow}</p>
+        <p className="ending__eyebrow">{dataErrorContent.eyebrow}</p>
 
         <h1 className="ending__title">{dataErrorContent.title}</h1>
 
-        <p className="panel error__message" role="alert">
+        <p className="error__message" role="alert">
           {message}
         </p>
 

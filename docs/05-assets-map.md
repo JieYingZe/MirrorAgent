@@ -61,23 +61,15 @@ src/assets/backgrounds/
 
 背景图用于 StartPage、GamePage、EndingPage，以及不同章节的氛围区分。
 
-### 3.0 两类背景图，用法不同
+### 3.0 用法
 
-| 类别 | 文件 | 性质 | 显示方式 | 页面配合方式 |
-|---|---|---|---|---|
-| 开始页成稿 | `bg-start` / `bg-start-mobile` | 画面里已经有英文标题、中文标题、副标题、右侧终端中文、渐变与光效，是成品画面 | `object-fit: contain`，完整显示不裁切 | StartPage 不渲染这些可见 DOM 文本，只放操作按钮；无全局遮罩，不压低不透明度 |
-| 剧情氛围图 | 其余六张（含 `bg-prologue`） | 无海报文字的氛围底图，正文压在上面 | `object-fit: cover`，铺满不留白 | GamePage / EndingPage 叠页面级暗色遮罩，保证正文对比度 |
+全部背景都是没有文字的氛围图，`object-fit: cover` 铺满，叠页面级暗色遮罩。
 
-要点：
+开始页与序章共用 `bg-prologue`：标题是真实 DOM 文字，镜子里站着的是实时绘制的人像，
+所以「开始页 → 序章」不再切换背景。原先画好标题的成稿 `bg-start` 已移到
+`design/ui-mockups/bg-start-poster-*.webp` 留作参考，不参与打包。
 
-- 开始页与序章是**两张不同的图**：`bg-start` 是成稿，`bg-prologue` 是同一个房间但没有海报文字。
-  因此「开始页 → 序章」会发生一次背景切换。
-- StartPage 是成稿展示模式：`contain` 完整显示、无全局遮罩、图片保持原始亮度，
-  四周露出与成稿边缘协调的暗色渐变，再用一圈很窄的 mask 把矩形边界化掉。
-- 只有 `start` 用 `contain`；序章与各章节用 `cover`，不会因此出现留白。
-- StartPage 保留一段视觉隐藏的标题与说明供屏幕阅读器读取；
-  成稿加载失败时它转为可见兜底，背景退回 CSS 渐变。
-- 不要为了「压掉成稿里的文字」而调低 `bg-start` 的不透明度或加满屏深色层。
+`bg-prologue` 两张图在 v0.2 里清掉了镜面上不可读的生成文字，其余像素未改。
 
 ### 3.0.1 格式转换
 
@@ -96,8 +88,7 @@ npm run assets:convert -- src/assets/backgrounds/desktop/bg-prologue.png
 
 | 场景 | 文件 | 用途 |
 |---|---|---|
-| start | `src/assets/backgrounds/desktop/bg-start.webp` | 开始页成稿（`contain` 完整显示） |
-| prologue | `src/assets/backgrounds/desktop/bg-prologue.webp` | 序章：创建你的代理 |
+| prologue | `src/assets/backgrounds/desktop/bg-prologue.webp` | 开始页 / 序章：创建你的代理 |
 | chapter_1 | `src/assets/backgrounds/desktop/bg-efficiency.webp` | 第一章：效率焦虑 |
 | chapter_2 | `src/assets/backgrounds/desktop/bg-relationship.webp` | 第二章：关系回声 |
 | chapter_3 | `src/assets/backgrounds/desktop/bg-perfect-self.webp` | 第三章：完美版本 |
@@ -108,8 +99,7 @@ npm run assets:convert -- src/assets/backgrounds/desktop/bg-prologue.png
 
 | 场景 | 文件 | 用途 |
 |---|---|---|
-| start | `src/assets/backgrounds/mobile/bg-start-mobile.webp` | 开始页成稿（`contain` 完整显示） |
-| prologue | `src/assets/backgrounds/mobile/bg-prologue-mobile.webp` | 序章：创建你的代理 |
+| prologue | `src/assets/backgrounds/mobile/bg-prologue-mobile.webp` | 开始页 / 序章：创建你的代理 |
 | chapter_1 | `src/assets/backgrounds/mobile/bg-efficiency-mobile.webp` | 第一章：效率焦虑 |
 | chapter_2 | `src/assets/backgrounds/mobile/bg-relationship-mobile.webp` | 第二章：关系回声 |
 | chapter_3 | `src/assets/backgrounds/mobile/bg-perfect-self-mobile.webp` | 第三章：完美版本 |
@@ -141,6 +131,20 @@ src/assets/illustrations/
 当前该目录为预留目录，可用于后续放置 logo、符号图、AI 终端碎片、镜像装饰图等素材。
 
 如果第一版没有独立插画，可以暂时不使用该目录。
+
+---
+
+## 4.1 镜中人与字体
+
+| 文件 | 内容 | 生成方式 |
+|---|---|---|
+| `src/assets/mirror/bust.bin` | 21000 个点的胸像点云（位置、法线、明暗） | `npm run assets:mirror`，造型在 `scripts/mirror/headField.ts` |
+| `src/assets/fonts/serif-sc.woff2` | 思源宋体子集：叙述与标题 | `npm run assets:fonts` |
+| `src/assets/fonts/sans-sc.woff2` | 思源黑体子集：Mirror Agent 与界面 | 同上 |
+| `src/assets/fonts/display-latin.woff2` | Libre Caslon Display 子集：只含「Mirror Agent」等少数字符 | 同上 |
+
+字体只含本作用到的字。**改了剧情或界面文案之后要重跑 `npm run assets:fonts`**，
+漏字时 `tests/fontCoverage.test.ts` 会失败并列出缺的字。授权见 `credits/font-credits.md`。
 
 ---
 

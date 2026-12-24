@@ -995,6 +995,7 @@ export const chapter5 = {
         },
       ],
       next: 'ch5.agent_audit',
+      ui: { mirror: 'overlap' },
     },
 
     'ch5.agent_audit': {
@@ -1224,6 +1225,7 @@ export const chapter5 = {
           kind: 'quote',
           text: '你仍然拥有自由。',
           pacing: 'slow',
+          holdAfterMs: 2000,
         },
         {
           kind: 'narration',
@@ -1246,7 +1248,7 @@ export const chapter5 = {
         },
       ],
       next: 'ch5.final_attitude',
-      ui: { transition: 'slow' },
+      ui: { transition: 'slow', layout: 'bare', mirror: 'absent' },
     },
 
     'ch5.final_attitude': {
@@ -1502,7 +1504,7 @@ export const chapter5 = {
           ui: { emphasis: 'normal', confirm: true },
         },
       ],
-      ui: { mode: 'ending', transition: 'slow' },
+      ui: { mode: 'ending', transition: 'slow', layout: 'confront', mirror: 'watching' },
     },
 
     'ch5.identity_answer': {
@@ -1584,7 +1586,7 @@ export const chapter5 = {
         cases: [{ when: MIRROR_TRAP_CONDITION, nodeId: 'ch5.mirror_gate' }],
         fallback: 'ch5.final_confirmation_after_identity',
       },
-      ui: { mode: 'ending', transition: 'slow' },
+      ui: { mode: 'ending', transition: 'slow', mirror: 'overlap' },
     },
 
     'ch5.final_confirmation_after_identity': {
@@ -1669,7 +1671,7 @@ export const chapter5 = {
           ui: { emphasis: 'danger', confirm: true },
         },
       ],
-      ui: { mode: 'ending', transition: 'slow' },
+      ui: { mode: 'ending', transition: 'slow', mirror: 'watching' },
     },
 
     'ch5.ending_gate': {

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import type { DocumentBlock, MessageBlock, RecordBlock, SystemBlock } from '../../types/story'
 import {
   getDocumentUnits,
@@ -22,13 +23,37 @@ import { pendingAttr, revealedUnitCount } from './blockReveal'
 
 type RevealProps = { reveal?: BlockRevealState }
 
+/**
+ * 正在走的倒计时（N03）。
+ *
+ * 数到零就停在零：正文说「倒计时并没有等待你的回答」，但它不会真的替玩家做决定。
+ */
+function Countdown({ from, running }: { from: number; running: boolean }) {
+  const [left, setLeft] = useState(from)
+
+  useEffect(() => {
+    if (!running || left <= 0) return
+    const timer = window.setTimeout(() => setLeft((value) => value - 1), 1000)
+    return () => window.clearTimeout(timer)
+  }, [left, running])
+
+  return (
+    <span className="countdown" data-low={left <= 3}>
+      {left}
+    </span>
+  )
+}
+
 export function SystemBlockView({ block, reveal }: { block: SystemBlock } & RevealProps) {
   const units = getSystemUnits(block)
   const revealed = revealedUnitCount(reveal, units.total)
+  // 只有一两行、没有标题也没有字段名：这是系统说的一句话，不是一张表。
+  const plain = !block.title && block.lines.every((line) => !line.label)
 
   return (
     <div
       className={`block block--system block--system-${block.variant}${emphasisClass(block)}`}
+      data-plain={plain ? 'true' : undefined}
       role={block.variant === 'warning' ? 'alert' : undefined}
     >
       {block.title && <p className="block__label">{block.title}</p>}
@@ -40,7 +65,13 @@ export function SystemBlockView({ block, reveal }: { block: SystemBlock } & Reve
             data-pending={pendingAttr(line.unit, revealed)}
           >
             {line.label && <dt>{line.label}</dt>}
-            <dd>{line.value}</dd>
+            <dd>
+              {block.lines[line.unit]?.live === 'countdown' ? (
+                <Countdown from={Number(line.value) || 0} running={line.unit < revealed} />
+              ) : (
+                line.value
+              )}
+            </dd>
           </div>
         ))}
       </dl>
