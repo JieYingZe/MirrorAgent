@@ -512,6 +512,11 @@
     padding: 0;
   }
 
+  /* 窄屏上往外伸会把页面撑宽。 */
+  .status::before {
+    inset: 0;
+  }
+
   .status__head,
   .log__title {
     display: none;
