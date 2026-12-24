@@ -82,6 +82,18 @@ push 到 `main` 后由 `.github/workflows/deploy.yml` 自动发布：安装依�
 
 站点挂在仓库名子路径下，所以 `vite.config.ts` 的 `base` 是 `/MirrorAgent/`：`npm run build` 和 `npm run preview` 都走这个前缀，`npm run dev` 仍在根路径。`public/audio/` 的文件不经过 Vite 处理，运行时由 `src/utils/audio/audioPaths.ts` 拼 `import.meta.env.BASE_URL`。改仓库名或换域名时，`base` 要跟着改。
 
+## 肖像卡上的二维码
+
+结局页「生成肖像卡」右下角的二维码默认指向当前页面所在的游戏首页，部署到哪里就指向哪里。
+
+页面被嵌在别人的框架里时（例如 claude.ai 的 artifact），浏览器读不到外层的真实地址，需要构建时指定：
+
+```bash
+VITE_SHARE_URL=https://example.com/your-link npm run build
+```
+
+嵌在框架里又没有指定时，肖像卡上不画二维码。
+
 ## 素材生成
 
 ```bash

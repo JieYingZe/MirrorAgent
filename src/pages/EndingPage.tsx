@@ -22,6 +22,7 @@ import { ArchiveDialog } from '../components/overlay/ArchiveDialog'
 import { SettingsButton } from '../components/overlay/SettingsButton'
 import { Dialog } from '../components/overlay/Dialog'
 import { renderPortrait } from '../components/share/renderPortrait'
+import { currentShareUrl } from '../utils/share/shareLink'
 import { useClipboardCopy } from '../hooks/useClipboardCopy'
 import { appendixContent } from '../data/observationContent'
 import {
@@ -124,6 +125,7 @@ export default function EndingPage({
       title: view.title,
       subtitle: view.subtitle,
       footer: endingContent.shareFooter,
+      shareUrl: currentShareUrl(),
     })
     setShare(url ? { status: 'ready', url } : { status: 'failed' })
   }
