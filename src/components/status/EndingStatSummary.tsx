@@ -10,7 +10,7 @@ type EndingStatSummaryProps = {
 /**
  * 结局页底部的状态摘要（对齐 design/ui-mockups/ui-ending-desktop.webp）。
  *
- * 一项一格：图标、中文标签与英文副标、一排档位点、状态文案。
+ * 一项一格：图标、标签、状态文案与一排档位点。
  * 与剧情页的 AI 状态面板读同一份映射、用同一套图标，
  * 玩家在通关那一刻看到的四个词，和他一路上看到的是同一批词。
  *
@@ -23,8 +23,8 @@ export function EndingStatSummary({ stats }: EndingStatSummaryProps) {
   const meters = deriveAiStatusMeters(stats)
 
   return (
-    <section className="panel stat-summary" aria-labelledby="stat-summary-title">
-      <h2 id="stat-summary-title" className="stat-summary__title">
+    <section className="ending__section stat-summary" aria-labelledby="stat-summary-title">
+      <h2 id="stat-summary-title" className="ending__heading">
         {endingContent.statSummaryTitle}
       </h2>
 
@@ -35,26 +35,16 @@ export function EndingStatSummary({ stats }: EndingStatSummaryProps) {
           return (
             <div key={item.key} className="stat-summary__item">
               <dt className="stat-summary__term">
-                <span className="stat-summary__icon" aria-hidden="true">
-                  <Icon size={15} strokeWidth={1.6} />
-                </span>
-                <span className="stat-summary__label">
-                  <span className="stat-summary__label-zh">{item.label}</span>
-                  <span className="stat-summary__label-en">{item.labelEn}</span>
-                </span>
+                <Icon size={15} strokeWidth={1.5} aria-hidden="true" />
+                {item.label}
               </dt>
-
               <dd className="stat-summary__value">
+                {item.value}
                 <span className="stat-summary__dots" aria-hidden="true">
                   {Array.from({ length: item.levels }, (_, index) => (
-                    <span
-                      key={index}
-                      className="stat-summary__dot"
-                      data-on={index < item.level}
-                    />
+                    <span key={index} data-on={index < item.level} />
                   ))}
                 </span>
-                <span className="stat-summary__text">{item.value}</span>
               </dd>
             </div>
           )

@@ -108,14 +108,22 @@ export function useStoryReadingSequence(
   sequenceKey: string,
   options: {
     autoplayEnabled: boolean
+    /**
+     * 文字速度：逐字与段间停顿的时长倍率，1 是原速，越小越快；0 表示不逐字，整块直接显示。
+     */
+    pace?: number
+    /** 转场还没结束时暂不开始，也不接受推进（N03）。 */
+    suspended?: boolean
+    /** 以前的轮次里读完过：点击一次直接看完这一页，不改变自动播放本身。 */
+    alreadyRead?: boolean
     /** 揭示进度的订阅者（A03 的打字机音效）。不传时行为与 I01 完全一致。 */
     onReveal?: (event: ReadingRevealEvent) => void
   },
 ): StoryReadingSequence {
-  const { autoplayEnabled, onReveal } = options
+  const { autoplayEnabled, onReveal, pace = 1, suspended = false, alreadyRead = false } = options
   const plan = useMemo(() => buildSequencePlan(blocks), [blocks])
   const reducedMotion = usePrefersReducedMotion()
-  const paused = usePageHidden()
+  const paused = usePageHidden() || suspended
 
   const [state, setState] = useState(() => createReadingSequenceState(plan, sequenceKey))
 
@@ -123,6 +131,8 @@ export function useStoryReadingSequence(
   const stateRef = useRef(state)
   const planRef = useRef(plan)
   const lastInputAtRef = useRef(0)
+  /** 当前块是什么时候显示完的，用来保证 `holdAfterMs` 真的停够。 */
+  const blockCompletedAtRef = useRef(0)
   /** 每次调度换代一次，旧回调即使侥幸触发也会自行作废。 */
   const generationRef = useRef(0)
 
@@ -158,6 +168,10 @@ export function useStoryReadingSequence(
     const previous = stateRef.current
 
     if (next === previous) return
+
+    if (next.blockComplete && (!previous.blockComplete || next.blockIndex !== previous.blockIndex)) {
+      blockCompletedAtRef.current = Date.now()
+    }
 
     stateRef.current = next
     setState(next)
@@ -204,7 +218,7 @@ export function useStoryReadingSequence(
   useEffect(() => {
     const tick = resolveReadingTick(stateRef.current, plan, {
       paused,
-      reducedMotion,
+      reducedMotion: reducedMotion || pace <= 0,
       autoplayEnabled,
     })
 
@@ -217,6 +231,9 @@ export function useStoryReadingSequence(
 
     const generation = generationRef.current
     const isReveal = tick.type === 'reveal'
+    const holdMs = plan.blocks[stateRef.current.blockIndex]?.holdAfterMs ?? 0
+    // 速度只缩放节奏，不缩放剧本要求的停顿。
+    const delay = isReveal ? tick.delay * pace : Math.max(tick.delay * (pace || 1), holdMs)
 
     const timer = window.setTimeout(() => {
       // 换代即作废：旧序列或已被用户输入取代的调度不会再改状态。
@@ -229,7 +246,7 @@ export function useStoryReadingSequence(
           : advanceToNextBlock(stateRef.current, plan),
         isReveal ? 'tick' : 'enterBlock',
       )
-    }, tick.delay)
+    }, delay)
 
     return () => {
       generationRef.current += 1
@@ -242,6 +259,7 @@ export function useStoryReadingSequence(
     plan,
     paused,
     reducedMotion,
+    pace,
     autoplayEnabled,
     activeKey,
     blockIndex,
@@ -260,8 +278,22 @@ export function useStoryReadingSequence(
 
     // 轻量节流只用来吃掉重复的物理事件，防连跳靠的是下面的同步状态推进。
     if (now - lastInputAtRef.current < INPUT_THROTTLE_MS) return false
+    if (suspended) return false
 
-    const result = applyReadingInput(stateRef.current, plan, { autoplayEnabled })
+    // 剧本要求的停顿：这一块显示完以后先独自留一会儿。已经读过的页面不再强留。
+    const holdMs = plan.blocks[stateRef.current.blockIndex]?.holdAfterMs ?? 0
+
+    if (
+      !alreadyRead &&
+      stateRef.current.blockComplete &&
+      now - blockCompletedAtRef.current < holdMs
+    ) {
+      return false
+    }
+
+    const result = applyReadingInput(stateRef.current, plan, {
+      autoplayEnabled: autoplayEnabled || alreadyRead,
+    })
 
     if (result.action === 'ignored') return false
 
@@ -269,7 +301,7 @@ export function useStoryReadingSequence(
     // 玩家输入永远不是「逐字揭示」：补全与看完整段都不该补播被跳过的字符。
     commit(result.state, INPUT_REVEAL_CAUSES[result.action])
     return true
-  }, [autoplayEnabled, commit, plan])
+  }, [alreadyRead, autoplayEnabled, commit, plan, suspended])
 
   return {
     stage: getSequenceStage(activeKey),

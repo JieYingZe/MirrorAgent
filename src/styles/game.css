@@ -1,0 +1,655 @@
+.game {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+/* ---------- 顶栏 ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px calc(var(--gutter) - 12px) 8px var(--gutter);
+}
+
+.topbar__lead {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.topbar__chapter {
+  color: var(--text-faint);
+  font-size: var(--small);
+  white-space: nowrap;
+}
+
+.topbar__chapter span {
+  margin-left: 0.75em;
+}
+
+.topbar__section {
+  overflow: hidden;
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar__tools {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+/* ---------- 舞台 ---------- */
+
+.game__stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 44rem) minmax(280px, 25rem);
+  justify-content: space-between;
+  gap: clamp(32px, 6vw, 110px);
+  min-height: 0;
+  padding: 0 var(--gutter);
+  transition: padding 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.reader {
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  outline: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 88%, transparent 100%);
+}
+
+/* 选项已经出现：底边不再渐隐，最后一项必须和第一项一样清楚。 */
+.reader:has(.reader__interactions) {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 9%);
+}
+
+.reader__flow {
+  padding: 11vh 1.25rem 18vh 0;
+  animation: appear 420ms ease both;
+}
+
+.reader__flow[data-transition='slow'] {
+  animation: appear 1500ms ease both;
+}
+
+.reader__flow[data-transition='abrupt'] {
+  animation: cut 520ms steps(1) both;
+}
+
+@keyframes cut {
+  0%,
+  78% {
+    opacity: 0;
+  }
+}
+
+/* 没有正文、只有选项的节点：选项放在视线中段。 */
+.reader__flow[data-empty='true'] {
+  display: grid;
+  align-content: center;
+  min-height: 100%;
+  padding-block: 10vh;
+}
+
+.story-blocks--response,
+.reader__interactions {
+  margin-top: 2.25rem;
+}
+
+.reader__flow[data-empty='true'] .reader__interactions {
+  margin-top: 0;
+}
+
+.reader__flow[data-empty='true'] .story-blocks--response {
+  margin-top: 0;
+}
+
+.reader__interactions {
+  max-width: 40rem;
+}
+
+.button--continue {
+  min-width: 9rem;
+  animation: rise 420ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.reader__hint {
+  position: absolute;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: var(--gutter);
+  color: var(--text-faint);
+  font-size: var(--micro);
+  opacity: 0;
+  transition: opacity var(--calm);
+  pointer-events: none;
+}
+
+.reader__hint[data-visible='true'] {
+  opacity: 1;
+  transition-delay: 900ms;
+}
+
+/* ---------- 右列：镜子、状态、日志 ---------- */
+
+.observer {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  padding-bottom: 28px;
+}
+
+/* 一块立着的玻璃：左缘几乎看不见，右缘接住房间里的光。 */
+.observer__mirror {
+  position: relative;
+  margin-top: 8px;
+  border: 1px solid rgba(170, 195, 232, 0.1);
+  border-radius: 14px;
+  background: linear-gradient(112deg, rgba(190, 212, 246, 0.06) 0%, transparent 32%, transparent 70%, rgba(190, 212, 246, 0.035) 100%);
+}
+
+.observer__mirror::after {
+  content: '';
+  position: absolute;
+  inset: 12% -1px 16% auto;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, transparent, var(--edge) 34%, var(--edge) 60%, transparent);
+  box-shadow: 0 0 18px var(--edge-glow);
+  opacity: 0.72;
+  transition: background var(--slow), box-shadow var(--slow);
+}
+
+.game[data-mode='control'] .observer__mirror::after {
+  background: linear-gradient(180deg, transparent, var(--warn) 34%, var(--warn) 60%, transparent);
+  box-shadow: 0 0 18px rgba(224, 120, 100, 0.42);
+}
+
+.status {
+  position: relative;
+  padding-top: 18px;
+}
+
+/* 第二章的手机屏幕正好亮在这四行底下。只压暗文字背后，边缘化开，看不出是一块底板。 */
+.status::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -28px -20px;
+  background: rgba(5, 7, 11, 0.5);
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+.status__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.status__title,
+.status__hint,
+.log__title {
+  color: var(--text-soft);
+  font-size: var(--micro);
+}
+
+.status[data-mode='control'] .status__hint {
+  color: var(--warn);
+}
+
+.status__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 28px;
+  margin-top: 6px;
+}
+
+.status__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--small);
+}
+
+.status__label {
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.status__value {
+  white-space: nowrap;
+  animation: refresh 1600ms ease both;
+}
+
+@keyframes refresh {
+  0% {
+    color: transparent;
+  }
+
+  30% {
+    color: var(--edge);
+  }
+}
+
+.log {
+  margin-top: 16px;
+}
+
+.log__list {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: calc(var(--small) * 1.75 * 4);
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.log__entry {
+  color: var(--text-soft);
+  font-size: var(--small);
+  line-height: 1.75;
+  font-variant-numeric: tabular-nums;
+  animation: appear 600ms ease both;
+}
+
+.log__entry:last-child {
+  color: var(--text);
+}
+
+/* ---------- 第四章：界面被缩窄 ---------- */
+
+.game::before,
+.game::after {
+  content: '';
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: 5.5vw;
+  background: linear-gradient(90deg, #020305 60%, rgba(224, 120, 100, 0.05));
+  border-right: 1px solid var(--warn-line);
+  transform: translateX(-101%);
+  transition: transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  pointer-events: none;
+}
+
+.game::after {
+  inset: 0 0 0 auto;
+  background: linear-gradient(270deg, #020305 60%, rgba(224, 120, 100, 0.05));
+  border-right: 0;
+  border-left: 1px solid var(--warn-line);
+  transform: translateX(101%);
+}
+
+.game[data-mode='control']::before,
+.game[data-mode='control']::after {
+  transform: none;
+}
+
+.game[data-mode='control'] .game__stage,
+.game[data-mode='control'] .topbar {
+  padding-inline: calc(var(--gutter) + 3.6vw);
+}
+
+.game[data-mode='control'] .reader__hint {
+  left: calc(var(--gutter) + 3.6vw);
+}
+
+/* ---------- 屏幕上只剩一行字 ---------- */
+
+.game[data-layout='bare'] .topbar {
+  visibility: hidden;
+}
+
+.game[data-layout='bare'] .game__stage {
+  grid-template-columns: minmax(0, 44rem);
+  justify-content: center;
+}
+
+.game[data-layout='bare'] .observer {
+  display: none;
+}
+
+.game[data-layout='bare'] .reader__flow {
+  padding-top: 24vh;
+  text-align: center;
+}
+
+.game[data-layout='bare'] .block {
+  max-width: none;
+}
+
+.game[data-layout='bare'] .block--narration {
+  color: var(--text-soft);
+}
+
+.game[data-layout='bare'] .block--quote {
+  font-size: clamp(1.9rem, 4vw, 3.25rem);
+  line-height: 1.6;
+}
+
+.game[data-layout='bare'] .reader__interactions {
+  max-width: none;
+}
+
+.game[data-layout='bare'] .reader__hint {
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
+
+/* ---------- 最终确认：它站在你面前 ---------- */
+
+.game[data-layout='confront'] .game__stage {
+  grid-template-columns: minmax(0, 68rem);
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-content: center;
+  gap: 0;
+}
+
+.confront__mirror {
+  min-height: 0;
+}
+
+.confront__choices {
+  padding-bottom: max(44px, env(safe-area-inset-bottom));
+}
+
+.choices[data-layout='confront'] .choices__list {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.choices[data-layout='confront'] .choice {
+  height: 100%;
+  min-height: 118px;
+  align-content: start;
+  padding: 20px 22px;
+  background: rgba(9, 13, 20, 0.74);
+}
+
+.choices[data-layout='confront'] .choice:hover {
+  background: rgba(24, 35, 54, 0.8);
+}
+
+.choices[data-layout='confront'] .choice__text {
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+}
+
+/* 那个问题不是第四种结局，它只是一句问话。 */
+.choices[data-layout='confront'] .choices__item[data-type='key'] {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.choices[data-layout='confront'] .choices__item[data-type='key'] .choice {
+  min-height: 0;
+  padding: 12px 24px;
+  border-color: transparent;
+  background: none;
+  color: var(--text-soft);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- 章节卡 ---------- */
+
+.chapter-card {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.chapter-card__mirror {
+  width: min(560px, 90vw);
+  min-height: 0;
+  margin-top: 5vh;
+}
+
+.chapter-card__text {
+  padding-bottom: 15vh;
+  animation: rise 1100ms 260ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.chapter-card__number {
+  color: var(--text-soft);
+  font-family: var(--serif);
+}
+
+.chapter-card__title {
+  margin-top: 0.1em;
+  font-family: var(--serif);
+  font-size: clamp(2.75rem, 5.6vw, 4.75rem);
+  line-height: 1.25;
+}
+
+.chapter-card__permission {
+  margin-top: 1rem;
+  color: var(--text-faint);
+  animation: appear 1200ms 1000ms both;
+}
+
+.chapter-card__permission span {
+  margin-left: 0.9em;
+  color: var(--text);
+}
+
+.chapter-card__skip {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  color: var(--text-faint);
+  text-decoration: none;
+  animation: appear 800ms 1400ms both;
+}
+
+/* ---------- 窄屏：镜子变成顶上的一条 ---------- */
+
+@media (max-width: 960px) {
+  .topbar {
+    gap: 8px;
+    padding: max(8px, env(safe-area-inset-top)) 8px 4px 20px;
+  }
+
+  .topbar__lead {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .topbar__chapter {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .topbar__section {
+    max-width: 100%;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .game__stage,
+  .game[data-mode='control'] .game__stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0;
+    padding: 0 20px;
+  }
+
+  .game[data-mode='control'] .topbar {
+    padding-inline: 20px 8px;
+  }
+
+  .observer {
+    order: -1;
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-rows: 124px;
+    align-items: center;
+    gap: 16px;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .observer__mirror {
+    height: 120px;
+    margin: 0;
+    border-radius: 8px;
+  }
+
+  .status {
+    max-width: 32rem;
+    padding: 0;
+  }
+
+  /* 窄屏上往外伸会把页面撑宽。 */
+  .status::before {
+    inset: 0;
+  }
+
+  .status__head,
+  .log__title {
+    display: none;
+  }
+
+  .status__list {
+    gap: 0 16px;
+    margin: 0;
+  }
+
+  .status__item {
+    padding: 4px 0;
+    font-size: 0.8125rem;
+  }
+
+  .status__item:nth-child(-n + 2) {
+    border-top: 0;
+  }
+
+  .log {
+    margin-top: 6px;
+  }
+
+  .log__list {
+    height: calc(0.8125rem * 1.6 * 2);
+    margin: 0;
+  }
+
+  .log__entry {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .reader__flow {
+    padding: 2rem 0 7rem;
+  }
+
+  .reader__hint,
+  .game[data-mode='control'] .reader__hint {
+    left: 20px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .reader {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 5%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 5%, #000 88%, transparent 100%);
+  }
+
+  .choice {
+    padding: 13px 16px;
+  }
+
+  .game::before,
+  .game::after {
+    width: 7px;
+  }
+
+  .game[data-layout='bare'] .game__stage,
+  .game[data-layout='confront'] .game__stage {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .game[data-layout='confront'] .game__stage {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .confront__choices {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .choices[data-layout='confront'] .choices__list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .choices[data-layout='confront'] .choice {
+    min-height: 0;
+    padding: 12px 16px;
+  }
+
+  .choices[data-layout='confront'] .choice__text {
+    font-size: 1.0625rem;
+  }
+
+  .choices[data-layout='confront'] .choices__item[data-type='key'] .choice {
+    grid-template-columns: 1fr;
+    padding-inline: 0;
+  }
+
+  .choices[data-layout='confront'] .choices__item[data-type='key'] .choice__index {
+    display: none;
+  }
+
+  .choices[data-layout='confront'] .choices__item[data-type='key'] .choice__hold {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .autoplay-toggle {
+    padding: 0 8px;
+  }
+}
+
+/* 最窄的一档：镜子收窄，四行状态仍然各占一行。 */
+@media (max-width: 360px) {
+  .observer {
+    grid-template-columns: 84px minmax(0, 1fr);
+    grid-template-rows: 108px;
+    gap: 12px;
+  }
+
+  .observer__mirror {
+    height: 104px;
+  }
+
+  .status__list {
+    gap: 0 10px;
+  }
+
+  .status__item {
+    gap: 4px;
+    font-size: 0.75rem;
+  }
+}
+
+/* 横放的手机：高度太矮，镜子让位给正文。 */
+@media (max-height: 480px) and (max-width: 960px) {
+  .observer {
+    display: none;
+  }
+
+  .game__stage {
+    grid-template-rows: minmax(0, 1fr);
+  }
+}

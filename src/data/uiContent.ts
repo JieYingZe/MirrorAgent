@@ -30,7 +30,6 @@ export const startupGateContent = {
  * aria-label 与 title 再把「当前状态 + 点击后会发生什么」说完整。
  */
 export const audioContent = {
-  groupLabel: '音频控制',
   bgm: {
     /** 按钮上的可见短名；完整名称放在 aria-label 与 title 里。 */
     shortName: '音乐',
@@ -48,15 +47,58 @@ export const audioContent = {
 }
 
 export const startContent = {
-  titleEn: 'MIRROR AGENT',
+  titleEn: 'Mirror Agent',
   titleZh: '镜中代理',
   subtitle: '你创造了一个 AI。后来，它开始创造你。',
-  description: ['这是一次约 10–15 分钟的 AI 心理寓言。', '建议在安静的环境里阅读。'],
+  description: ['约 10–15 分钟的互动寓言。', '建议在安静的环境里阅读。'],
   primaryAction: '开始初始化',
   /** 存在未完成存档时替换主按钮。 */
   continueAction: '继续实验',
   /** 存在未完成存档时的次按钮，与结局页共用同一个重新初始化流程。 */
   restartAction: '重新初始化',
+}
+
+/**
+ * 设置面板（U01）。
+ *
+ * 音频两个通道仍然各自独立，不设总开关；音量两路共用。
+ */
+export const settingsContent = {
+  open: '设置',
+  title: '设置',
+  close: '关闭设置',
+  volume: '音量',
+  textSpeed: '文字速度',
+  textSpeedOptions: { slow: '慢', normal: '标准', fast: '快', instant: '立即' },
+  textSize: '正文字号',
+  textSizeOptions: { normal: '标准', large: '大' },
+}
+
+/** 选项区文案。源稿：story-source/09-interface-copy.md §2。 */
+export const choiceContent = {
+  suggested: '系统建议',
+  foldedNotice: '系统已替你收起 {n} 个选项。',
+  unfold: '展开',
+  lockNotice: '安全暂停　{n}',
+  holdHint: '按住以确认',
+  holdArmed: '再按一次确认',
+}
+
+/** 章节卡。 */
+export const chapterCardContent = {
+  prologue: '序章',
+  chapterNames: ['序章', '第一章', '第二章', '第三章', '第四章', '第五章'],
+  permissionLabel: '本章涉及的权限',
+  skipHint: '点击跳过',
+}
+
+/** 回看。 */
+export const reviewContent = {
+  open: '回看',
+  title: '回看',
+  close: '关闭回看',
+  empty: '还没有可以回看的内容。',
+  choiceLabel: '你选择了',
 }
 
 /** 剧情页的通用按钮与阅读提示文案，不属于任何具体节点。 */
@@ -69,8 +111,11 @@ export const gameContent = {
    * 两种偏好下的动作不同：关闭自动播放时点击是「读下一段」，
    * 开启时点击是「把这一页看完」，提示必须如实反映当前行为。
    */
-  readingHintManual: '点击 / Enter / 空格 继续阅读',
-  readingHintAutoplay: '自动播放中 · 点击可显示整页',
+  readingHintManual: '点击或按空格继续',
+  readingHintTouch: '点击继续',
+  readingHintAutoplay: '自动播放中，点击显示整页',
+  /** 以前的轮次里读过这一页。 */
+  readingHintRead: '读过这一页，点击显示全文',
 
   /** 自动播放开关。默认关闭，偏好保存在独立的本地用户偏好里。 */
   autoplayLabel: '自动播放',
@@ -100,7 +145,6 @@ export const statusPanelContent = {
     英文改为出现在每个状态项的副标上，标题本身收成中文短标。
   */
   title: 'AI 状态',
-  ariaLabel: 'AI 状态面板',
   hints: {
     /** 普通节点。 */
     normal: '实时监测',
@@ -135,11 +179,29 @@ export const endingContent = {
   rateValuePrefix: '约 ',
   rateHint: '在当前剧情规则中，约有这个比例的选择路径会抵达这个结局。这不是玩家达成率。',
   primaryAction: '重新初始化',
-  primaryHint: '开启一段新的对话',
   copyAction: '复制我的镜像报告',
   copiedFeedback: '已复制镜像报告',
   copyFailedFeedback: '无法访问剪贴板，请手动复制下面的内容。',
   copyFallbackLabel: '镜像报告全文（可手动复制）',
+  trailTitle: '授权记录',
+  trailMarks: { delegated: '交出', partial: '交出一部分', recovered: '收回', kept: '保留' },
+  shareAction: '生成肖像卡',
+  sharePending: '正在生成……',
+  shareTitle: '镜像肖像',
+  shareHint: '长按或右键图片保存。',
+  shareSave: '保存图片',
+  shareClose: '关闭',
+  shareFailed: '这台设备无法生成图片，可以改为复制报告。',
+  shareFooter: '你创造了一个 AI。后来，它开始创造你。',
+}
+
+/** 镜像档案。源稿：story-source/09-interface-copy.md §5。 */
+export const archiveContent = {
+  title: '镜像档案',
+  unreached: '未映出',
+  hint: '只保存在这台设备上。',
+  open: '镜像档案',
+  close: '关闭档案',
 }
 
 /**

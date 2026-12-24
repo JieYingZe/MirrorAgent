@@ -62,6 +62,8 @@ describe('默认值', () => {
       bgmMuted: false,
       sfxMuted: false,
       masterVolume: DEFAULT_MASTER_VOLUME,
+      textSpeed: 'normal',
+      textSize: 'normal',
     })
   })
 
@@ -122,6 +124,8 @@ describe('normalizeUserPreferences', () => {
       bgmMuted: true,
       sfxMuted: false,
       masterVolume: DEFAULT_MASTER_VOLUME,
+      textSpeed: 'normal',
+      textSize: 'normal',
     })
   })
 
@@ -156,6 +160,8 @@ describe('版本升级与旧数据兼容', () => {
       bgmMuted: false,
       sfxMuted: false,
       masterVolume: DEFAULT_MASTER_VOLUME,
+      textSpeed: 'normal',
+      textSize: 'normal',
     })
   })
 
@@ -178,6 +184,8 @@ describe('版本升级与旧数据兼容', () => {
       bgmMuted: false,
       sfxMuted: false,
       masterVolume: DEFAULT_MASTER_VOLUME,
+      textSpeed: 'normal',
+      textSize: 'normal',
     })
   })
 

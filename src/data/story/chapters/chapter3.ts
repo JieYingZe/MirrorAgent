@@ -326,6 +326,7 @@ export const chapter3 = {
           next: 'ch3.personality_difference_intro',
         },
       ],
+      ui: { mirror: 'beside' },
     },
 
     'ch3.personality_difference_intro': {
@@ -361,6 +362,7 @@ export const chapter3 = {
         },
       ],
       next: 'ch3.personality_difference',
+      ui: { mirror: 'beside' },
     },
 
     'ch3.personality_difference': {
@@ -573,6 +575,7 @@ export const chapter3 = {
           next: 'ch3.reality_test_intro',
         },
       ],
+      ui: { mirror: 'beside' },
     },
 
     'ch3.reality_test_intro': {
@@ -1245,6 +1248,7 @@ YOU_v2.0 的轮廓变得更加清晰。
         },
       ],
       next: 'ch3.personality_permission',
+      ui: { mirror: 'beside' },
     },
 
     'ch3.personality_permission': {
@@ -1316,6 +1320,7 @@ YOU_v2.0 的轮廓变得更加清晰。
           next: 'ch3.permission_result_deleted',
         },
       ],
+      ui: { mirror: 'beside' },
     },
 
     'ch3.permission_result_full': {

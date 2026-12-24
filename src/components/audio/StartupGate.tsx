@@ -56,14 +56,11 @@ export function StartupGate({ onEnter, onSilentStart }: StartupGateProps) {
           {startupGateContent.title}
         </p>
 
-        {/*
-          两个按钮同一种形状（与开始页同族的圆角、字距与深色底，遮罩上不发光、不带图标），
-          「启动实验」再单独提一档亮度：它是这一页的默认路径，静默启动是让路的那一个。
-        */}
+        {/* 「启动实验」右缘亮着：它是默认路径，静默启动是让路的那一个。 */}
         <div className="startup-gate__actions">
           <button
             type="button"
-            className="button startup-gate__action startup-gate__action--primary"
+            className="button button--primary"
             // 遮罩是这一刻唯一可操作的东西，键盘用户不该先 Tab 一次才能进入。
             autoFocus
             onClick={onEnter}
@@ -71,11 +68,7 @@ export function StartupGate({ onEnter, onSilentStart }: StartupGateProps) {
             {startupGateContent.action}
           </button>
 
-          <button
-            type="button"
-            className="button startup-gate__action"
-            onClick={onSilentStart}
-          >
+          <button type="button" className="button" onClick={onSilentStart}>
             {startupGateContent.silentAction}
           </button>
         </div>

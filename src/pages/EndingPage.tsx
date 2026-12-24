@@ -1,18 +1,36 @@
-import { useEffect, useMemo, useRef } from 'react'
-import { Copy, RotateCcw } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Copy, Image as ImageIcon, RotateCcw } from 'lucide-react'
 import type { EndingDefinition, EndingVariant, StoryState } from '../types/story'
 import type { EndingResolution } from '../utils/story'
-import { endingRates } from '../data/story'
+import type { MirrorArchive } from '../utils/mirrorArchive'
+import type { Observation } from '../utils/observation/observation'
+import { chapterMetaList, endingRates, endingVariantIds, nodeIndex } from '../data/story'
 import {
   buildEndingReportText,
   buildEndingView,
   logEndingSummary,
   toEndingRatePercent,
 } from '../utils/story'
+import { buildDelegationTrail } from '../utils/story/review'
+import { deriveFindings } from '../utils/observation/observation'
+import { describeFindings } from '../utils/observation/describe'
+import { deriveMirrorTraits } from '../utils/mirror/mirrorTraits'
+import { countReached } from '../utils/mirrorArchive'
 import { StoryBlockList } from '../components/story/StoryBlockRenderer'
 import { EndingStatSummary } from '../components/status/EndingStatSummary'
+import { ArchiveDialog } from '../components/overlay/ArchiveDialog'
+import { SettingsButton } from '../components/overlay/SettingsButton'
+import { Dialog } from '../components/overlay/Dialog'
+import { renderPortrait } from '../components/share/renderPortrait'
+import { currentShareUrl } from '../utils/share/shareLink'
 import { useClipboardCopy } from '../hooks/useClipboardCopy'
-import { endingContent, endingReportLabels } from '../data/uiContent'
+import { appendixContent } from '../data/observationContent'
+import {
+  archiveContent,
+  chapterCardContent,
+  endingContent,
+  endingReportLabels,
+} from '../data/uiContent'
 
 type EndingPageProps = {
   /** 结局家族：正文与共用报告。 */
@@ -21,29 +39,46 @@ type EndingPageProps = {
   variant: EndingVariant
   resolution: EndingResolution
   state: StoryState
+  observation: Observation
+  archive: MirrorArchive
   onRestart: () => void
+  onOpenSettings: () => void
+}
+
+type ShareState = { status: 'idle' | 'pending' | 'failed' } | { status: 'ready'; url: string }
+
+/** 选项 ID → 选项原文，供附录引用。 */
+function findChoiceText(choiceId: string): string | undefined {
+  for (const node of nodeIndex.values()) {
+    const choice = node.choices?.find((item) => item.id === choiceId)
+    if (choice) return choice.text
+  }
+  return undefined
 }
 
 /**
- * 结局页。
+ * 结局页（V04）。
  *
- * 布局（V03，对齐 design/ui-mockups/ui-ending-desktop.webp）：
- * 一屏三块 —— 标题区在最上，中间左右并排是结局正文与 AI 镜像报告，
- * 下面一条矮的状态摘要，最后是两个操作按钮。
- *
- * 两块文本各自独立滚动：结局正文与镜像报告都可能很长，
- * 让它们在自己内部滚，整页就不会变成一条几屏高的长卷 ——
- * 状态摘要和按钮始终留在视野里，玩家不必翻到底才能重新开始。
- * 这与剧情页是同一套「固定舞台 + 内部滚动」的做法。
+ * 左边是这一轮最终的肖像，始终停在原处；右边是一篇连续的长文：
+ * 正文 → 镜像报告 → 授权记录 → 未被询问的记录 → 状态摘要。
+ * 不再把正文与报告塞进两个各自滚动的面板，读完一件再读下一件。
  */
 export default function EndingPage({
   ending,
   variant,
   resolution,
   state,
+  observation,
+  archive,
   onRestart,
+  onOpenSettings,
 }: EndingPageProps) {
   const view = useMemo(() => buildEndingView(ending, variant, state), [ending, variant, state])
+  const trail = useMemo(() => buildDelegationTrail(state), [state])
+  const appendix = useMemo(
+    () => describeFindings(deriveFindings(observation), findChoiceText),
+    [observation],
+  )
 
   // 只能显示“理论路径占比”，不是玩家达成率（docs/06 §15）。按玩家可见结局取值。
   const rate = endingRates.rates[variant.id]
@@ -51,182 +86,210 @@ export default function EndingPage({
 
   const { status: copyStatus, copy, reset: resetCopy } = useClipboardCopy()
   const fallbackRef = useRef<HTMLTextAreaElement | null>(null)
+  const [share, setShare] = useState<ShareState>({ status: 'idle' })
+  const [archiveOpen, setArchiveOpen] = useState(false)
 
-  /*
-    可复制的报告全文（S01）。
-
-    纯函数生成，内容全部来自页面上已经渲染的那些块与四个变量的状态映射；
-    规则 ID、节点 ID 和变量裸数字不在里面（那些只进控制台）。
-  */
   const reportText = useMemo(
     () => buildEndingReportText(view, state.stats, endingReportLabels),
     [view, state.stats],
   )
 
-  /*
-    开发验证输出（原来是页面上的「开发验证 / DEV SUMMARY」面板）。
-
-    变量裸数字、规则 ID 和整条选择路径只进控制台，不再出现在结局页上 ——
-    结局是一次安静的收尾，一块调试面板会把它直接拆穿。
-    依赖只有结局与状态，因此同一个结局不会重复打印。
-  */
+  // 变量裸数字、规则 ID 和整条选择路径只进控制台，不出现在页面上。
   useEffect(() => {
     logEndingSummary(resolution, state, rate)
   }, [resolution, state, rate])
 
-  // 换了结局就把上一次的复制提示收掉，旧结果不跨场景留着。
   useEffect(() => {
     resetCopy()
+    setShare({ status: 'idle' })
   }, [variant.id, resetCopy])
 
-  /*
-    降级路径（docs/03 §6.3）：写剪贴板失败时把全文放进一个只读文本框并选中，
-    玩家一个 Ctrl+C 就能拿走。复制失败不影响重新初始化。
-  */
+  // 写剪贴板失败时把全文放进只读文本框并选中，一个 Ctrl+C 就能拿走（docs/03 §6.3）。
   useEffect(() => {
     if (copyStatus !== 'failed') return
-
-    const field = fallbackRef.current
-
-    if (!field) return
-
-    field.focus()
-    field.select()
+    fallbackRef.current?.focus()
+    fallbackRef.current?.select()
   }, [copyStatus])
 
-  const copyFeedback =
-    copyStatus === 'copied'
-      ? endingContent.copiedFeedback
-      : copyStatus === 'failed'
-        ? endingContent.copyFailedFeedback
-        : ''
+  async function handleShare() {
+    setShare({ status: 'pending' })
+    const url = await renderPortrait({
+      traits: deriveMirrorTraits({
+        surface: 'ending',
+        stats: state.stats,
+        choiceCount: state.choiceHistory.length,
+        chapterOrder: 5,
+        ending: variant.id,
+      }),
+      stats: state.stats,
+      title: view.title,
+      subtitle: view.subtitle,
+      footer: endingContent.shareFooter,
+      shareUrl: currentShareUrl(),
+    })
+    setShare(url ? { status: 'ready', url } : { status: 'failed' })
+  }
+
+  const feedback =
+    share.status === 'failed'
+      ? endingContent.shareFailed
+      : copyStatus === 'copied'
+        ? endingContent.copiedFeedback
+        : copyStatus === 'failed'
+          ? endingContent.copyFailedFeedback
+          : ''
 
   return (
-    <main className="screen screen--ending fade-in">
-      <div className="ending__stage">
-        {/* 标题区居中，两块正文保持左对齐：仪式感来自留白与层级，不靠特效（V01）。 */}
-        <header className="ending__header">
-          <p className="eyebrow">{endingContent.eyebrow}</p>
+    <main className="screen ending" data-ending={variant.id}>
+      <SettingsButton className="settings-corner" onOpen={onOpenSettings} />
 
-          <h1 className="ending__title">{view.title}</h1>
+      <div className="ending__layout">
+        <div className="ending__portrait" data-mirror-slot="ending" />
 
-          {/*
-            副标题与理论占比（docs/06 §15）同一行。
-
-            结局页是固定舞台，标题区每多一行，两块正文的可读高度就少一行，
-            所以占比不单独占一行。排布交给 CSS 的三列网格：副标题仍然相对整个舞台
-            居中，与标题、正文对在同一条中轴上；占比靠到最右，与两块正文面板的
-            右缘齐平，像页眉右上角的一条系统读数。
-
-            两者不会被看成同一句话 —— 中间隔着大片留白，
-            占比又是一颗带描边的等宽胶囊，与副标题的正文字体明显不是一路。
-          */}
-          <div className="ending__meta">
-            <p className="ending__description">{view.subtitle}</p>
-
+        <article className="ending__article">
+          <header className="ending__header">
+            <p className="ending__eyebrow">{endingContent.eyebrow}</p>
+            <h1 className="ending__title">{view.title}</h1>
+            <p className="ending__subtitle">{view.subtitle}</p>
             <p className="ending__rate" title={endingContent.rateHint}>
-              <span className="ending__rate-label">{endingContent.rateLabel}</span>
-              <span className="ending__rate-value">
-                {endingContent.rateValuePrefix}
-                {ratePercent}%
-              </span>
+              {endingContent.rateLabel}　{endingContent.rateValuePrefix}
+              {ratePercent}%
             </p>
-          </div>
-        </header>
+          </header>
 
-        <div className="ending__columns">
-          <section className="panel ending__panel" aria-labelledby="ending-body-title">
-            <h2 id="ending-body-title" className="ending__panel-title">
-              {endingContent.bodyTitle}
-            </h2>
-
-            <div className="ending__scroll">
-              <StoryBlockList
-                blocks={view.bodyBlocks}
-                idPrefix={`${variant.id}-body`}
-                className="story-blocks"
-              />
-
-              <StoryBlockList
-                blocks={view.finalLineBlocks}
-                idPrefix={`${variant.id}-final`}
-                className="story-blocks ending__final"
-              />
-            </div>
+          <section className="ending__body" aria-label={endingContent.bodyTitle}>
+            <StoryBlockList
+              blocks={view.bodyBlocks}
+              idPrefix={`${variant.id}-body`}
+              className="story-blocks"
+            />
+            <StoryBlockList
+              blocks={view.finalLineBlocks}
+              idPrefix={`${variant.id}-final`}
+              className="story-blocks ending__final"
+            />
           </section>
 
-          <section className="panel ending__panel" aria-labelledby="report-title">
-            <h2 id="report-title" className="ending__panel-title">
+          <section className="ending__section" aria-labelledby="report-title">
+            <h2 id="report-title" className="ending__heading">
               {ending.report.title ?? endingContent.reportTitle}
             </h2>
 
-            <div className="ending__scroll">
-              {/* 状态摘要按变体取：同一家族的不同结局在这里就应该看出差别。 */}
-              {view.statusLines.length > 0 && (
-                <dl className="block__lines report__lines">
-                  {view.statusLines.map((line) => (
-                    <div key={line.label} className="block__line">
-                      <dt>{line.label}</dt>
-                      <dd>{line.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
+            {/* 状态摘要按变体取：同一家族的不同结局在这里就应该看出差别。 */}
+            {view.statusLines.length > 0 && (
+              <dl className="block__lines report__lines">
+                {view.statusLines.map((line) => (
+                  <div key={line.label} className="block__line">
+                    <dt>{line.label}</dt>
+                    <dd>{line.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
 
-              <StoryBlockList
-                blocks={view.reportBlocks}
-                idPrefix={`${variant.id}-report`}
-                className="story-blocks"
-              />
-
-              <StoryBlockList
-                blocks={view.echoBlocks}
-                idPrefix={`${variant.id}-echo`}
-                className="story-blocks"
-              />
-            </div>
-          </section>
-        </div>
-
-        <EndingStatSummary stats={state.stats} />
-
-        <div className="ending__actions">
-          <button
-            type="button"
-            className="button button--ghost ending__action"
-            onClick={() => void copy(reportText)}
-          >
-            <Copy size={16} strokeWidth={1.6} aria-hidden="true" />
-            <span>{endingContent.copyAction}</span>
-          </button>
-
-          <button
-            type="button"
-            className="button button--primary ending__action"
-            onClick={onRestart}
-          >
-            <RotateCcw size={16} strokeWidth={1.6} aria-hidden="true" />
-            <span>{endingContent.primaryAction}</span>
-          </button>
-        </div>
-
-        <p className="ending__feedback" aria-live="polite" data-state={copyStatus}>
-          {copyFeedback || endingContent.primaryHint}
-        </p>
-
-        {copyStatus === 'failed' && (
-          <label className="ending__fallback">
-            <span className="sr-only">{endingContent.copyFallbackLabel}</span>
-            <textarea
-              ref={fallbackRef}
-              className="ending__fallback-field"
-              readOnly
-              rows={6}
-              value={reportText}
+            <StoryBlockList
+              blocks={view.reportBlocks}
+              idPrefix={`${variant.id}-report`}
+              className="story-blocks"
             />
-          </label>
-        )}
+            <StoryBlockList
+              blocks={view.echoBlocks}
+              idPrefix={`${variant.id}-echo`}
+              className="story-blocks"
+            />
+          </section>
+
+          <EndingStatSummary stats={state.stats} />
+
+          <section className="ending__section" aria-labelledby="trail-title">
+            <h2 id="trail-title" className="ending__heading">
+              {endingContent.trailTitle}
+            </h2>
+            <ol className="trail">
+              {trail.map((step) => {
+                const order = chapterMetaList.findIndex((item) => item.id === step.chapterId)
+                return (
+                  <li key={step.choiceId} className="trail__step" data-mark={step.mark}>
+                    <span className="trail__chapter">{chapterCardContent.chapterNames[order]}</span>
+                    <span className="trail__text">{step.text}</span>
+                    <span className="trail__mark">{endingContent.trailMarks[step.mark]}</span>
+                  </li>
+                )
+              })}
+            </ol>
+          </section>
+
+          <section className="ending__section appendix" aria-labelledby="appendix-title">
+            <h2 id="appendix-title" className="ending__heading">
+              {appendixContent.title}
+            </h2>
+            <p className="appendix__intro">{appendixContent.intro.join('')}</p>
+            {appendix.map((item) => (
+              <div key={item.text} className="appendix__item">
+                <p>{item.text}</p>
+                {item.quote && <blockquote>{item.quote}</blockquote>}
+                {item.after && <p>{item.after}</p>}
+              </div>
+            ))}
+          </section>
+
+          <footer className="ending__footer">
+            <div className="ending__actions">
+              <button type="button" className="button button--primary" onClick={onRestart}>
+                <RotateCcw size={16} strokeWidth={1.6} aria-hidden="true" />
+                {endingContent.primaryAction}
+              </button>
+              <button
+                type="button"
+                className="button"
+                disabled={share.status === 'pending'}
+                onClick={() => void handleShare()}
+              >
+                <ImageIcon size={16} strokeWidth={1.6} aria-hidden="true" />
+                {share.status === 'pending' ? endingContent.sharePending : endingContent.shareAction}
+              </button>
+              <button type="button" className="button" onClick={() => void copy(reportText)}>
+                <Copy size={16} strokeWidth={1.6} aria-hidden="true" />
+                {endingContent.copyAction}
+              </button>
+            </div>
+
+            <p className="ending__feedback" aria-live="polite">
+              {feedback}
+            </p>
+
+            {copyStatus === 'failed' && (
+              <label className="ending__fallback">
+                <span className="sr-only">{endingContent.copyFallbackLabel}</span>
+                <textarea ref={fallbackRef} readOnly rows={6} value={reportText} />
+              </label>
+            )}
+
+            <button type="button" className="text-button" onClick={() => setArchiveOpen(true)}>
+              {archiveContent.open}　{countReached(archive)} / {endingVariantIds.length}
+            </button>
+          </footer>
+        </article>
       </div>
+
+      {archiveOpen && <ArchiveDialog archive={archive} onClose={() => setArchiveOpen(false)} />}
+
+      {share.status === 'ready' && (
+        <Dialog
+          title={endingContent.shareTitle}
+          closeLabel={endingContent.shareClose}
+          variant="center"
+          onClose={() => setShare({ status: 'idle' })}
+        >
+          <div className="share">
+            <img className="share__image" src={share.url} alt={`${view.title}。${view.subtitle}`} />
+            <p className="share__hint">{endingContent.shareHint}</p>
+            <a className="button" href={share.url} download={`mirror-agent-${variant.id}.png`}>
+              {endingContent.shareSave}
+            </a>
+          </div>
+        </Dialog>
+      )}
     </main>
   )
 }

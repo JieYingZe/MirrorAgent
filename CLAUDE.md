@@ -15,11 +15,13 @@
 5. `docs/04-ui-visual-spec.md`：UI 与视觉效果文档
 6. `docs/05-assets-map.md`：素材位置、背景图与音频映射
 7. `docs/06-story-ending-data-format.md`：剧情与结局数据格式
+8. `docs/07-upgrade-report.md`：v0.2 升级说明与前后对比
 
 剧情源稿：
 
 - `story-source/00`–`07`：已确认的正式剧情源稿，是剧情正文的唯一来源；
-- `story-source/08-ending-rules.md`：结局触发规则的唯一权威来源。
+- `story-source/08-ending-rules.md`：结局触发规则的唯一权威来源；
+- `story-source/09-interface-copy.md`：章节卡、实时日志、结局附录等界面文案的源稿。
 
 改动剧情或结局时，先改源稿，再同步运行时数据；不要只改其中一侧。
 
@@ -29,7 +31,8 @@
 npx tsc -b              类型检查
 npm run build           构建
 npm test                单元测试（vitest，tests/）
-npm run validate:story  剧情图结构与结局规则验证
+npm run validate:story  剧情图结构、结局规则与演出字段验证
+npm run assets:fonts    重新裁切字体；改了任何界面可见文案后都要跑
 ```
 
 项目当前没有配置 lint，不存在 `npm run lint`。
@@ -64,6 +67,8 @@ src/
   data/
     initialGameState.ts
     uiContent.ts          非剧情的界面文案
+    observationContent.ts 实时日志与结局附录文案
+    stagingRules.ts       界面演出规则
     story/
       manifest.ts         章节顺序、入口节点、资源键
       index.ts
@@ -76,17 +81,25 @@ src/
   utils/
     story/                applyChoice、evaluateCondition、getEnding、
                           getStoryNode、resolveRoute、validateStory 等
+    observation/          观察记录与系统预判
+    mirror/               状态 → 镜中人外观
+  hooks/                  阅读节奏、跟随滚动、观察记录、音频
   components/
-    story/                StoryBlockRenderer、TextBlocks、PanelBlocks、ChoiceList
+    story/                StoryBlockRenderer、TextBlocks、PanelBlocks、ChoiceList、HoldButton
+    mirror/               镜中人的 WebGL 渲染
+    overlay/              设置、回看、镜像档案
+    share/                肖像卡
   pages/
     StartPage.tsx
+    ChapterCard.tsx
     GamePage.tsx
     EndingPage.tsx
     DataErrorPage.tsx
   styles/
-    global.css
+    global.css            入口，只有 @import；其余按页面与职责拆分
   assets/
     backgrounds/          desktop/ 与 mobile/ 各 6 张 WebP
+    mirror/ fonts/        由 scripts/ 生成，不要手改
     illustrations/        预留
 public/
   audio/
@@ -94,12 +107,13 @@ public/
     sfx/                  5 个 SFX
 credits/
   audio-credits.md        音频来源与授权记录
+  font-credits.md         字体来源与授权记录
 scripts/
   validate-story.ts
 tests/
 story-source/             已确认的剧情源稿
 design/ui-mockups/        UI 参考图，不参与运行时打包
-docs/                     00–06
+docs/                     00–07
 ```
 
 ## 禁止事项

@@ -1332,10 +1332,24 @@ switch (block.kind) {
 type NodeUiHints = {
   mode?: 'normal' | 'control' | 'ending'
   hideStatusPanel?: boolean
+  /** 系统替玩家摆放选项：收起，或标「系统建议」。 */
   reduceChoices?: boolean
+  /** 选项出现后先锁住的秒数，1–5 的整数。 */
+  lockChoicesSeconds?: number
   transition?: 'normal' | 'slow' | 'abrupt'
+  /** bare：只剩文字；confront：镜中人站到正中。 */
+  layout?: 'bare' | 'confront'
+  /** 镜子里此刻是谁：空的、对方、更好的你、与你重叠、正看着你。 */
+  mirror?: 'absent' | 'other' | 'beside' | 'overlap' | 'watching'
 }
 ```
+
+文本块级的演出字段：
+
+- `holdAfterMs`：这一块显示完以后必须独自停留的时间，最长 4000；
+- `system` 块的 `lines[].live: 'countdown'`：这一行的数字真的会往下走，数到 0 停住，不替玩家选择。
+
+`npm run validate:story` 会检查以上字段的取值范围。
 
 ```ts
 type ChoiceUiHints = {

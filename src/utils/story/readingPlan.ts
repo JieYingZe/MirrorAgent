@@ -34,6 +34,8 @@ export type BlockRevealPlan = {
   steps: RevealStep[]
   /** 本块显示完之后、自动进入下一块之前的阅读停顿。 */
   interBlockDelay: number
+  /** 显示完以后必须独自停留的时间（N03）；0 表示玩家可以立刻推进。 */
+  holdAfterMs: number
 }
 
 export type SequencePlan = {
@@ -174,9 +176,19 @@ export function resolveInterBlockDelay(block: StoryBlock, graphemeCount: number)
 }
 
 export function buildBlockRevealPlan(block: StoryBlock): BlockRevealPlan {
+  const holdAfterMs = Math.max(0, block.holdAfterMs ?? 0)
+
   if (isBlockEmpty(block)) {
     // 空块会被状态机跳过，不会被调度，停顿取 0 只是为了字段完整。
-    return { mode: 'instant', empty: true, total: 0, graphemes: [], steps: [], interBlockDelay: 0 }
+    return {
+      mode: 'instant',
+      empty: true,
+      total: 0,
+      graphemes: [],
+      steps: [],
+      interBlockDelay: 0,
+      holdAfterMs: 0,
+    }
   }
 
   if (block.pacing === 'instant' || block.kind === 'divider') {
@@ -186,7 +198,8 @@ export function buildBlockRevealPlan(block: StoryBlock): BlockRevealPlan {
       total: 0,
       graphemes: [],
       steps: [],
-      interBlockDelay: resolveInterBlockDelay(block, 0),
+      interBlockDelay: Math.max(resolveInterBlockDelay(block, 0), holdAfterMs),
+      holdAfterMs,
     }
   }
 
@@ -201,7 +214,8 @@ export function buildBlockRevealPlan(block: StoryBlock): BlockRevealPlan {
       total: graphemes.length,
       graphemes,
       steps: buildRevealSteps(delays, READING_TIMING.maxCharsBlockMs),
-      interBlockDelay: resolveInterBlockDelay(block, graphemes.length),
+      interBlockDelay: Math.max(resolveInterBlockDelay(block, graphemes.length), holdAfterMs),
+      holdAfterMs,
     }
   }
 
@@ -214,7 +228,8 @@ export function buildBlockRevealPlan(block: StoryBlock): BlockRevealPlan {
     total,
     graphemes: [],
     steps: buildRevealSteps(delays, READING_TIMING.maxUnitsBlockMs),
-    interBlockDelay: resolveInterBlockDelay(block, 0),
+    interBlockDelay: Math.max(resolveInterBlockDelay(block, 0), holdAfterMs),
+    holdAfterMs,
   }
 }
 

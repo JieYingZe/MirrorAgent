@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
-import type { SceneImageStatus, SceneKey, SceneSurface } from '../../types/visual'
+import type { SceneKey, SceneSurface } from '../../types/visual'
 import { MOBILE_SCENE_MEDIA, getSceneVisual } from '../../data/visualScenes'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 
@@ -10,12 +10,12 @@ type SceneBackgroundProps = {
   /**
    * 当前画面种类。
    *
-   * 遮罩按它区分而不是按 sceneKey：开始页与序章共用同一张 `start` 成稿，
-   * 但开始页是成稿展示模式（几乎不压暗），序章是剧情阅读模式（要保证正文可读）。
+   * 遮罩按它区分而不是按 sceneKey：开始页与序章是同一个房间、同一张图，
+   * 但开始页要看清镜子，序章要保证正文可读。
    */
   surface: SceneSurface
-  /** 当前场景图片的加载状态，供页面决定要不要显示可见兜底。 */
-  onImageStatusChange?: (status: SceneImageStatus) => void
+  /** 下一个会用到的场景；当前图片就绪之后再取，不与它争带宽。 */
+  preloadKey?: SceneKey | null
 }
 
 type LayerStatus = 'loading' | 'ready' | 'failed'
@@ -45,7 +45,7 @@ type LayerStatus = 'loading' | 'ready' | 'failed'
 export function SceneBackground({
   sceneKey,
   surface,
-  onImageStatusChange,
+  preloadKey = null,
 }: SceneBackgroundProps) {
   const isMobile = useMediaQuery(MOBILE_SCENE_MEDIA)
   const [mounted, setMounted] = useState<SceneKey[]>(() =>
@@ -84,13 +84,15 @@ export function SceneBackground({
     setDisplayKey((prev) => (prev !== null && status[prev] === 'failed' ? null : prev))
   }, [sceneKey, status])
 
-  const imageStatus: SceneImageStatus = getSceneVisual(sceneKey)
-    ? (status[sceneKey] ?? 'loading')
-    : 'unavailable'
-
   useEffect(() => {
-    onImageStatusChange?.(imageStatus)
-  }, [imageStatus, onImageStatusChange])
+    if (!preloadKey || status[sceneKey] !== 'ready') return
+
+    const visual = getSceneVisual(preloadKey)
+    if (!visual) return
+
+    const image = new Image()
+    image.src = isMobile ? visual.mobileSrc : visual.desktopSrc
+  }, [isMobile, preloadKey, sceneKey, status])
 
   function markStatus(key: SceneKey, next: LayerStatus) {
     setStatus((prev) => (prev[key] === next ? prev : { ...prev, [key]: next }))
@@ -115,9 +117,6 @@ export function SceneBackground({
           <div
             key={key}
             className="scene__layer"
-            // 显示方式跟着「是哪一张图」，不是跟着当前页面：
-            // start 是成稿要完整显示，其余是氛围图铺满。
-            // 按场景键写，换页时正在淡出的那一层才不会中途从 contain 跳成 cover。
             data-scene-key={key}
             data-active={key === displayKey ? 'true' : 'false'}
             style={
